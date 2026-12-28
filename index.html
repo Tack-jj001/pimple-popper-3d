@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <title>คลินิกบีบสิว 3D</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0c3f41">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="บีบสิว">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:title" content="คลินิกบีบสิว 3D">
+<meta property="og:description" content="เกมบีบสิว 3D สมจริง สิว 9 ชนิด เล่นฟรีบนมือถือ">
+<meta property="og:url" content="https://tack-jj001.github.io/pimple-popper-3d/">
+<meta property="og:image" content="https://tack-jj001.github.io/pimple-popper-3d/icons/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="เกมบีบสิว 3D ภาษาไทยแบบสมจริง เลือกบริเวณผิว แล้วใช้สำลีก้าน เข็ม ที่กดสิว แหนบ ผ้าอุ่น และแผ่นเช็ด จัดการสิว 9 ชนิด คุมแรงกดให้พอดีเพื่อเก็บดาว ปล่อยมือถูกจังหวะได้คริติคอล หนองกระเด็นติดหน้าจอ มีเสียงเอฟเฟกต์เต็มชุด ภาพเป็นผิวหนังระยะใกล้ในช่องผ้าคลุมผ่าตัดสีเขียวน้ำทะเล A realistic 3D pimple popping game, ASMR skin clinic simulator.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mitr:wght@500;600&display=swap">
@@ -118,10 +135,11 @@ svg{display:block}
 #bk li span{font-size:15px;line-height:1.4;display:block}
 #bk li em{font-style:normal;font-weight:600;background:var(--drape);color:#fff;border-radius:12px;padding:9px 13px}
 #load{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;font-family:Mitr,sans-serif;font-size:22px;text-align:center;padding:24px}
+#load img{display:block;margin:0 auto 22px;border-radius:34px;box-shadow:0 14px 40px #04191bb0}#load b{display:block;font-size:34px;font-weight:600;line-height:1.3}#load span{display:block;margin-top:6px;font:500 16px/1.5 Anuphan,sans-serif;color:var(--soft)}
 </style>
 <div class="sheet" id="res" hidden><div class="card"><h2 id="rt"></h2><div class="ba"><figure><img id="ib" alt="ผิวก่อนทำ">ก่อน</figure><figure><img id="ia" alt="ผิวหลังทำ">หลัง</figure></div><div class="st" id="rs"></div><p id="rc" style="margin:4px 0 0;text-align:center;font-weight:600"></p><div class="row"><button class="alt" id="rh">หน้าแรก</button><button id="rn">เล่นต่อ</button></div></div></div>
 <div class="sheet" id="bk" hidden><div class="card"><h2>สมุดสิว 9 ชนิด</h2><ul id="bl"></ul><div class="row"><button id="bc">ปิด</button></div></div></div>
-<div id="load">กำลังเตรียมห้องทำสิว</div>
+<div id="load"><div><img src="icons/icon-512.png" alt="" width="148" height="148"><b>คลินิกบีบสิว</b><span id="lt">กำลังเตรียมห้องทำสิว</span></div></div>
 
 <script src="lib/three.min.js"></script>
 <script>
@@ -218,7 +236,7 @@ const sWin=(n=3)=>{const C=n===3?[523,659,784,1047,1319]:n===2?[523,659,784,1047
 
 function boot(){
 const cv=$('gl');let R;
-try{R=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'})}catch(e){$('load').textContent='เครื่องนี้เปิดภาพ 3D ไม่ได้ ลองเปิดด้วยเบราว์เซอร์อื่น';return}
+try{R=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'})}catch(e){$('lt').textContent='เครื่องนี้เปิดภาพ 3D ไม่ได้ ลองเปิดด้วยเบราว์เซอร์อื่น';return}
 R.outputColorSpace=T.LinearSRGBColorSpace;R.setClearColor(0x06282a);
 let pr=Math.min(window.devicePixelRatio||1,1.75);R.setPixelRatio(pr);
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,80);
@@ -727,7 +745,7 @@ window.__snd={wire,sPop,sPrick,sClink,sTool,sStep,sWrong,sHurt,sWipe,sSplat,sCri
 window.__game={get s(){return{pims,foc,press,crit,crits,fly,strands,drops,over,mode,tool,step:foc&&foc.step}},manual(){man=true},tick,render:()=>draw(),focus,setTool,start,ZO,snapCam,cam,V,Hz};
 if(!/manual/.test(window.name))requestAnimationFrame(t=>{last=t;frame(t+1)});
 }
-if(!T)$('load').textContent='โหลดตัวช่วยภาพ 3D ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วเปิดใหม่อีกครั้ง';
+if(!T)$('lt').textContent='โหลดตัวช่วยภาพ 3D ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วเปิดใหม่อีกครั้ง';
 else setTimeout(boot,30);
 }
 </script>
