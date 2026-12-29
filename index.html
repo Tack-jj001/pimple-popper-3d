@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="เกมบีบสิว 3D ภาษาไทยแบบสมจริง เลือกบริเวณผิว แล้วใช้สำลีก้าน เข็ม ที่กดสิว แหนบ ผ้าอุ่น และแผ่นเช็ด จัดการสิว 10 ชนิด ผ่าฝี ผ่าเล็บขบ และดึงขนคุด คุมแรงกดให้พอดีเพื่อเก็บดาว ปล่อยมือถูกจังหวะได้คริติคอล หนองกระเด็นติดหน้าจอ มีเสียงเอฟเฟกต์เต็มชุด ภาพเป็นผิวหนังระยะใกล้ในช่องผ้าคลุมผ่าตัดสีเขียวน้ำทะเล A realistic 3D pimple popping game, ASMR skin clinic simulator.">
+<meta name="claude:search" content="เกมบีบสิว 3D ภาษาไทยแบบสมจริง เลือกบริเวณผิว แล้วใช้สำลีก้าน เข็ม ที่กดสิว แหนบ ผ้าอุ่น และแผ่นเช็ด จัดการสิว 10 ชนิด ผ่าฝี ผ่าเล็บขบ 5 แบบ และดึงขนคุด 5 แบบ คุมแรงกดให้พอดีเพื่อเก็บดาว ปล่อยมือถูกจังหวะได้คริติคอล หนองกระเด็นติดหน้าจอ มีเสียงเอฟเฟกต์เต็มชุด ภาพเป็นผิวหนังระยะใกล้ในช่องผ้าคลุมผ่าตัดสีเขียวน้ำทะเล A realistic 3D pimple popping game, ASMR skin clinic simulator.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mitr:wght@500;600&display=swap">
 <style>
@@ -146,6 +146,7 @@ svg{display:block}
 #bk li b{font-family:Mitr,sans-serif;font-weight:500;font-size:17px;display:block}
 #bk li span{font-size:15px;line-height:1.4;display:block}
 #bk li em{font-style:normal;font-weight:600;background:var(--drape);color:#fff;border-radius:12px;padding:9px 13px}
+#bk li .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 0 12px}#bk li .vs button{display:block;border:0;background:#c8d5d7;border-radius:13px;padding:9px 11px;min-height:64px}#bk li .vs b{font-size:15px;line-height:1.3}#bk li .vs span{font-size:13.500px;line-height:1.35}#bk li .vs button:last-child:nth-child(odd){grid-column:1/-1}
 #load{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;font-family:Mitr,sans-serif;font-size:22px;text-align:center;padding:24px}
 #load img{display:block;margin:0 auto 22px;border-radius:34px;box-shadow:0 14px 40px #04191bb0}#load b{display:block;font-size:34px;font-weight:600;line-height:1.3}#load span{display:block;margin-top:6px;font:500 16px/1.5 Anuphan,sans-serif;color:var(--soft)}
 </style>
@@ -198,6 +199,8 @@ boil:{n:'ฝี',d:'ก้อนหนองใหญ่ใต้ผิว ฉ�
 hair:{n:'ขนคุด',d:'ขนขดเป็นก้อนอยู่ใต้ผิว ใช้ตะขอเกี่ยวขึ้นมาแล้วดึงออกยาว ๆ',r:.30,h:.13,head:0,hc:7,red:.62,len:.7,rad:.045},
 nail:{n:'เล็บขบ',d:'ขอบเล็บฝังเนื้อจนบวมเป็นหนอง ตัดขอบเล็บแล้วดึงซี่ที่ฝังออก',r:.62,h:.44,head:0,hc:6,red:1,len:1.9,rad:.095},
 giant:{n:'หัวดำยักษ์',d:'ไส้แข็งก้อนโต ประคบให้นิ่มแล้วคีบดึงช้า ๆ',st:['warm','tweez','pad'],r:.42,h:.15,head:.5,hc:1,red:.3,len:1.7,rad:.17}};
+const VR={nail:[{n:'เล็บขบทั่วไป',vd:'ขอบเล็บฝังเนื้อ บวมแดง'},{n:'เล็บขบมีก้อนเนื้อ',vd:'เนื้องอกแดงสดทับเล็บ เลือดออกง่าย',hc:6.1,r:.80,h:.66,red:1.25,gr:1,jag:1},{n:'เล็บขบหนองปุด',vd:'หนองเหลืองดันอยู่ข้างเล็บ',hc:6.2,r:.68,h:.52,len:2.9,rad:.11,jag:2},{n:'เล็บขบเชื้อรา',vd:'เล็บหนาเหลืองผุ ตัดยากกว่าเดิม',fg:1,sx:2,jag:2},{n:'เล็บขบช้ำเลือด',vd:'เลือดคั่งใต้เล็บ ใช้เข็มเจาะระบายได้',hm:1,jag:1}],
+hair:[{n:'ขนคุดเป็นก้อน',vd:'ขนหลายเส้นพันเป็นก้อนกลม'},{n:'ขนคุดเส้นยาว',vd:'ขนเส้นเดียวขดยาวมาก',hc:7.1,hb:{K:1,tn:5.2,rad:.0125,R:1.45},r:.27},{n:'ขนกระจุกรูเดียว',vd:'ขนแข็งสิบกว่าเส้นแทงออกจากรูเดียว',hc:7.2,hb:{K:13,tuft:1,rad:.0088},r:.26,h:.10},{n:'ขนคุดอักเสบเป็นหนอง',vd:'หัวหนองขาวมีขนขดอยู่ข้างใน',hc:7.3,hb:{K:4,tn:3.4,pus:1},head:.52,r:.32,h:.25,red:1.05,len:1.5,rad:.075},{n:'ขนเลื้อยใต้ผิว',vd:'เห็นเส้นขนยาวเลื้อยใต้ผิวใส ๆ ไม่มีรู',hc:7.4,hb:{K:2,tn:2.6,rad:.0105,R:1.25},r:.42,h:.07,red:.35}]};
 const TK=Object.keys(TY);
 const TL={hook:'ตะขอ',clip:'ที่ตัดเล็บ',wrap:'ผ้าปิดแผล',numb:'ยาชา',knife:'มีดผ่า',saline:'น้ำเกลือ',suture:'เข็มเย็บ',buds:'สำลีก้าน',needle:'เข็ม',loop:'ที่กดสิว',tweez:'แหนบ',warm:'ผ้าอุ่น',pad:'แผ่นเช็ด'};
 const HOW={hook:'กดค้างเพื่อเกี่ยว แล้วลากขึ้นช้า ๆ',clip:'กดค้างถึงแถบเหลืองแล้วปล่อย ตัดทีละฉับ',wrap:'กดค้างเพื่อปิดแผลหลังทำเสร็จ',numb:'กดค้างเพื่อฉีด ถึงแถบเหลืองแล้วปล่อย',knife:'กดค้างแล้วลากไปทางขวาช้า ๆ ให้มีดอยู่บนเส้นม่วง',saline:'กดค้างฉีดล้างจนเต็มหลอด',suture:'กดที่จุด 1 แล้วลากไปปล่อยที่จุด 2',buds:'กดค้างเพื่อบีบ ปล่อยตรงแถบขาวได้คริติคอล',needle:'กดค้างเพื่อสะกิดเปิดหัว ถึงแถบเหลืองแล้วปล่อย',loop:'กดค้างให้ไส้ไหล ปล่อยตรงแถบขาวได้คริติคอล',tweez:'กดค้างแล้วลากขึ้นช้า ๆ อย่ากระชาก',warm:'กดค้างไว้จนเต็มหลอด',pad:'ลากถูให้สะอาด'};
@@ -209,7 +212,7 @@ const ZO=[
 {k:'back',n:'แผ่นหลัง',i:S('<path d="M17 3h14v7c3 3 11 3 12 8l2 26H3l2-26c1-5 9-5 12-8z" fill="#c98f6c" stroke="#082c2e" stroke-width="1.8"/><path d="M24 14v29M13 23c2 5 5 7 8 7M35 23c-2 5-5 7-8 7" stroke="#8a5338" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+spot(16,19,3.2)+spot(33,36,3)),tone:[.42,.245,.155],K:[.012,.008],t:['boil','giant','cyst','pust','black','papule','closed']},
 {k:'surg',n:'ห้องผ่าฝี',i:S('<circle cx="24" cy="24" r="20" fill="#e58a80" stroke="#082c2e" stroke-width="1.8"/><ellipse cx="24" cy="24" rx="14" ry="4.500" fill="#7e1414" stroke="#c4473d" stroke-width="2"/><path d="M15 15v18M24 14v20M33 15v18" stroke="#1c2f6e" stroke-width="2.600" stroke-linecap="round"/>'),tone:[.66,.42,.30],K:[.024,.018],t:['boil','boil','cyst','pust','clus']},
 {k:'nail',n:'ผ่าเล็บขบ',i:S('<path d="M10 45C6 28 9 5 24 4s18 24 14 41z" fill="#eab596" stroke="#082c2e" stroke-width="1.800"/><path d="M15 25C14 14 18 8 24 8s10 6 9 17c-5 3-13 3-18 0z" fill="#ffe9df" stroke="#a45b45" stroke-width="1.700"/><ellipse cx="35" cy="18" rx="4.500" ry="8" fill="#e2412f"/><ellipse cx="34.500" cy="17" rx="1.500" ry="3" fill="#fff4c9"/>'),tone:[.70,.45,.33],K:[0,0],nose:2,t:['nail','nail','pust']},
-{k:'beard',n:'ดึงขนคุด',i:S('<path d="M12 20C11 8 18 4 24 4s13 4 12 16c0 13-6 23-12 23S12 33 12 20z" fill="#eab596" stroke="#082c2e" stroke-width="1.800"/><path d="M12 22c3 3 5 5 12 5s9-2 12-5c-1 12-6 21-12 21S13 34 12 22z" fill="#8d7468"/><path d="M20 32c2-1.500 6-1.500 8 0" stroke="#6d2f27" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M15 27v2M18 31v2M18 37v2M23 38v2M28 37v2M31 31v2M33 27v2" stroke="#2a1a16" stroke-width="1.300"/><path d="M29 24c5-6 10 1 6 4s-8-3-3-5 6 5 1 7" fill="none" stroke="#12292b" stroke-width="1.700" stroke-linecap="round"/>'),tone:[.60,.385,.275],K:[.030,.020],beard:1,t:['hair','hair','hair','pust','papule']},
+{k:'beard',n:'ดึงขนคุด',i:S('<path d="M12 20C11 8 18 4 24 4s13 4 12 16c0 13-6 23-12 23S12 33 12 20z" fill="#eab596" stroke="#082c2e" stroke-width="1.800"/><path d="M12 22c3 3 5 5 12 5s9-2 12-5c-1 12-6 21-12 21S13 34 12 22z" fill="#8d7468"/><path d="M20 32c2-1.500 6-1.500 8 0" stroke="#6d2f27" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M15 27v2M18 31v2M18 37v2M23 38v2M28 37v2M31 31v2M33 27v2" stroke="#2a1a16" stroke-width="1.300"/><path d="M29 24c5-6 10 1 6 4s-8-3-3-5 6 5 1 7" fill="none" stroke="#12292b" stroke-width="1.700" stroke-linecap="round"/>'),tone:[.60,.385,.275],K:[.030,.020],beard:1,t:['hair','hair','hair','hair','hair','pust']},
 {k:'mix',n:'สุ่มไม่ซ้ำ',i:S('<path d="M12 9c6-6 19-6 25 1s7 20 1 27-20 8-27 1S6 15 12 9z" fill="#eab596" stroke="#082c2e" stroke-width="1.8"/>'+spot(17,17,4.5)+spot(32,20,3)+spot(24,33,5.5)+'<circle cx="35" cy="32" r="2.2" fill="#3a2420"/><circle cx="13" cy="28" r="1.8" fill="#3a2420"/>'),t:null}];
 let save={s:{},relax:false,mute:false};try{Object.assign(save,JSON.parse(localStorage.getItem('pimple3d')||'{}'))}catch(e){}
 /* ระดับความยาก: rise=แรงขึ้นเร็ว w=ความกว้างแถบเหลือง cw=แถบคริ pain=ความเจ็บสะสม drift=แถบเลื่อน tol=ความคลาดเคลื่อนตอนผ่า/เย็บ */
@@ -275,11 +278,13 @@ const voice=({t,f0,vw,amp,vib=.02,vr=5.6,br=.12,ro=0,v=.9})=>{if(!ok())return;co
  const lo=AC.createBiquadFilter();lo.type='lowpass';lo.frequency.value=900;const lg=AC.createGain();lg.gain.value=.10;mx.connect(lo).connect(lg).connect(e);
  const o=AC.createGain();o.gain.value=v;if(ro>0){const sh=AC.createWaveShaper();sh.curve=Float32Array.from({length:257},(_,i)=>Math.tanh((i/128-1)*(1+ro*3)));e.connect(sh).connect(o)}else e.connect(o);out(o,ro>0?.45:.3);for(const q of sr){q.start(n);q.stop(n+t+.05)}};
 /* เสียงร้องจากไฟล์: 1 สะดุ้ง 2 ร้องลั่น 3 โหยหวน 4 ตอนหนี (ถ้าโหลดไม่ได้จะใช้เสียงสังเคราะห์แทน) */
-const CL={goat:[0,0],marmot:[0,0],scream:[0,0],sob:[0,0],wail:[0,0],cry:[0,0]},CP=[0,['scream','sob','marmot'],['goat','marmot','scream'],['wail','goat'],['cry']];let curV=null,lastV='';
+const CL={goat:[0,0],marmot:[0,0],scream:[0,0],sob:[0,0],wail:[0,0],cry:[0,0],pre0:[0,0],pre1:[0,0],pre2:[0,0],pre3:[0,0]},CP=[0,['scream','sob','marmot'],['goat','marmot','scream'],['wail','goat'],['cry']];let curV=null,lastV='';
 for(const k in CL)fetch('sounds/'+k+'.mp3').then(q=>q.ok?q.arrayBuffer():null).then(b=>{CL[k][0]=b;decV()}).catch(()=>{});
 const decV=()=>{if(!AC)return;for(const k in CL){const c=CL[k];if(c[0]&&!c[1]){const b=c[0];c[0]=null;try{AC.decodeAudioData(b,d=>c[1]=d,()=>{})}catch(e){}}}};
 const hushV=(t=.15)=>{if(curV&&AC){try{curV.g.gain.cancelScheduledValues(AC.currentTime);curV.g.gain.setTargetAtTime(0,AC.currentTime,t/3);curV.s.stop(AC.currentTime+t*2)}catch(e){}curV=null}};
 const playV=k=>{const d=CL[k][1];if(!d||!ok())return 0;hushV(.06);const s=AC.createBufferSource(),g=AC.createGain(),q=rnd(.96,1.05);s.buffer=d;s.playbackRate.value=q;g.gain.value=1.15;s.connect(g);out(g,.12);s.start();curV={s,g};const me=curV;s.onended=()=>{if(curV===me)curV=null};lastV=k;return d.duration/q};
+/* เสียงพูดก่อนเริ่มกด: จุดแรกของด่านเล่นเต็ม จุดต่อไปสุ่มทีละประโยค */
+let preN=0,preL='';const vPre=()=>{if(!preN++&&playV('pre0'))return;const L=['pre1','pre2','pre3'].filter(k=>CL[k][1]&&k!==preL);if(L.length)playV(preL=L[Math.floor(rnd(L.length))])};
 const vCry=l=>{const L=CP[l].filter(k=>CL[k][1]),c=L.filter(k=>k!==lastV),k0=(c.length?c:L);if(k0.length){const t=playV(k0[Math.floor(rnd(k0.length))]);if(t)return t}return synCry(Math.min(l,3))};
 const synCry=l=>{const k=rnd(.94,1.08);if(l===1){const t=rnd(.42,.55);voice({t,f0:[[0,210*k],[.25,330*k],[1,190*k]],vw:[[0,'o'],[.45,'o'],[1,'i']],amp:[[0,.0],[.07,1],[.6,.8],[1,0]],vib:.0,ro:.12,br:.12,v:1});return t}
  if(l===2){const t=rnd(1.0,1.3),y=rnd()<.5;voice({t,f0:[[0,240*k],[.16,430*k],[.6,400*k],[1,210*k]],vw:y?[[0,'o'],[.55,'o'],[1,'i']]:[[0,'a'],[.2,'A'],[1,'a']],amp:[[0,0],[.05,1],[.7,.95],[1,0]],vib:.022,ro:.42,br:.22,v:1.15});return t}
@@ -328,15 +333,23 @@ float vn2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh2(
 float toeW(float y){return 2.80-.42*smoothstep(-.6,2.5,y)+.55*smoothstep(2.6,5.2,y)+.05*sin(y*1.3);}
 float toeR(vec2 p){float y=min(p.y+1.15,0.)/2.86;return length(vec2((p.x+.10*smoothstep(0.,4.,p.y))/toeW(p.y),y));}
 float toe0(vec2 p){float q=clamp(toeR(p),0.,.9995);return -.62+(2.78-.22*smoothstep(-.4,2.2,p.y)+.28*smoothstep(2.4,4.6,p.y))*pow(1.-pow(q,2.5),.50);}
+float sx(float a,float b,float k){float h=clamp(.5+.5*(a-b)/k,0.,1.);return mix(b,a,h)+k*h*(1.-h);}
+float el(vec2 q,float h){float d=dot(q,q);return h*pow(max(1.-d,0.),.52)-1.1*max(d-1.,0.);}
+float nst(vec2 p){vec2 q=vec2(abs(p.x)-.60,p.y+2.40);q=vec2(q.x*.88-q.y*.47,q.x*.47+q.y*.88);return length(q/vec2(.36,.20));}
+float noseH(vec2 p){float ax=abs(p.x),up=1.-smoothstep(-.7,4.6,p.y);
+ float z=.62*exp(-p.x*p.x/3.4)*smoothstep(-3.1,-1.0,p.y)+mix(.42,1.42,up)*exp(-pow(ax/mix(1.0,1.18,up),2.0))*smoothstep(-2.5,-1.2,p.y)-.10*exp(-pow((p.y-3.3)/1.1,2.))*exp(-p.x*p.x/.8);
+ z=sx(z,el((p-vec2(0.,-1.42))/vec2(1.12,1.14),2.55),.62);
+ vec2 w=vec2(ax,p.y)-vec2(1.12,-1.66);z=sx(z,el(w/vec2(.88,.82),1.62),.44);
+ float d=length(w/vec2(1.0,.94)),m=smoothstep(-.10,.55,w.x*.95+w.y*.42);z-=.15*exp(-pow((d-1.03)/.17,2.))*m;
+ z-=.95*exp(-pow(nst(p),3.2));
+ float lp=1.-smoothstep(-3.25,-2.75,p.y);z+=lp*(.045*exp(-pow((ax-.44)/.30,2.))-.05*exp(-p.x*p.x/.12));
+ float nl=p.y+1.35+1.05*(ax-2.0)+.12*(ax-2.)*(ax-2.);z+=.13*smoothstep(-.50,.35,nl)*smoothstep(1.3,3.5,ax)*exp(-max(nl,0.)*.35)-.05*exp(-nl*nl/.05)*smoothstep(1.75,2.2,ax);return z;}
 float nSD(vec2 p){vec2 q=abs(p-vec2(0.,-.85))-vec2(1.86,2.02)+1.15;return min(max(q.x,q.y),0.)+length(max(q,0.))-1.15;}
 float baseH(vec2 p){if(uNose>1.5){float ax=abs(p.x),sd=nSD(p),c=p.y-2.62+.10*p.x*p.x*.35-.05*sin(p.x*2.3);
   float z=toe0(p)+mix(.29,.20,smoothstep(.2,1.,p.y))*exp(-pow((sd-.03)/(sd<0.?.24:.40),2.))*smoothstep(-2.95,-1.9,p.y)+.15*exp(-pow((p.y+3.1)/.28,2.))*(1.-smoothstep(1.2,2.,ax));
   float cw=1.-smoothstep(1.3,2.35,ax),wb=(vn2(p*vec2(3.,7.))-.5)*.10;z-=(.075*exp(-pow(c+wb,2.)/.0045)+.055*exp(-pow(c-.30+wb,2.)/.0030)+.050*exp(-pow(c+.27-wb,2.)/.0030)+.034*exp(-pow(c-.56-wb,2.)/.0022)+.030*exp(-pow(c+.52+wb,2.)/.0022))*cw;z+=.06*exp(-c*c/.5)*cw;return z;}
  float z=-uK.x*p.x*p.x-uK.y*p.y*p.y;
- if(uNose>.5){float up=smoothstep(4.6,-1.4,p.y),dn=smoothstep(-5.2,-1.7,p.y);
-  float w=mix(.95,1.35,up);z+=mix(.7,2.1,up)*dn*exp(-p.x*p.x/(2.*w*w));
-  z+=.55*exp(-dot(p-vec2(0,-1.5),p-vec2(0,-1.5))/1.7);
-  vec2 q=vec2(abs(p.x)-1.75,p.y+2.1);z+=.95*exp(-(q.x*q.x*1.5+q.y*q.y*1.1));}
+ if(uNose>.5)z+=noseH(p);
  return z;}
 float pimH(vec2 p){float z=0.;
  for(int i=0;i<${N};i++){vec4 a=A[i];if(a.z<=0.)continue;vec2 d=p-a.xy;float r=a.z,d2=dot(d,d);if(d2>7.*(r+.35)*(r+.35))continue;
@@ -411,7 +424,7 @@ void main(){vec2 p=vW.xy;if(uNose>1.5){if(toeR(p)>.985||p.y>3.62)discard;}else{v
  vec4 M=texture2D(tM,p/${(2*W).toFixed(2)}+.5);
  float n1=fbm(p*9.),n2=vn(p*24.);
  /* ชั้นสีสิว */
- float nr=1.,ery=0.,wnd=0.,lip=0.,slo=0.,mrk=0.,und=0.;
+ float nr=1.,ery=0.,wnd=0.,lip=0.,slo=0.,mrk=0.,und=0.,gran=0.,nz=0.,nho=0.;
  float red=0.,cap=0.,capc=0.,tip=0.,halo=0.,dark=0.,pearl=0.,smth=0.,pit=0.,purple=0.,crust=0.;
  for(int i=0;i<${N};i++){vec4 a=A[i];if(a.z<=0.)continue;vec2 d=p-a.xy;float l=length(d);nr*=smoothstep(a.z*1.25+.05,a.z*1.7+.28,l);ery+=B[i].z*exp(-l*l/(.5+a.z*2.6));if(l>a.z*3.6+.3)continue;
   vec4 b=B[i],c=C[i],q=D[i],k=E[i];vec2 u=vec2(d.x*(1.+c.x*.62),d.y*(1.-c.x*.12));float rr=length(u)/a.z,no=(n1-.5)*.5;
@@ -422,8 +435,14 @@ void main(){vec2 p=vW.xy;if(uNose>1.5){if(toeR(p)>.985||p.y>3.62)discard;}else{v
    if(b.y<.5){cap=max(cap,m*b.w);capc=max(capc,(1.-smoothstep(0.,b.x*.95,ed))*b.w);tip=max(tip,exp(-l*l/(.0022+a.z*a.z*.006))*b.w);halo=max(halo,exp(-pow((rr-b.x*1.25)/(b.x*.35),2.))*b.w);}
    else if(b.y<1.5)dark=max(dark,(1.-smoothstep(q.y*.78,q.y*1.12,l+(n2-.5)*.03))*b.w);
    else if(b.y<2.5)pearl=max(pearl,m*b.w);}
-  if(b.y>6.5){float an=atan(d.y,d.x)+k.x,hl2=q.y*(.72+.22*sin(an*3.+k.x));dark=max(dark,(1.-smoothstep(hl2*.55,hl2*1.15,l))*.96);
-   float sp1=.075+.030*(an+3.14)/6.28*2.,vis=(1.-k.z)*exp(-rr*rr*.7);float cv=0.;for(int j=0;j<3;j++){float rj=sp1+float(j)*.042+sin(an*2.+float(j)*2.1)*.016;cv=max(cv,1.-smoothstep(.004,.013,abs(l-rj)));}und=max(und,cv*vis);}
+  if(b.y>6.05&&b.y<6.15){vec2 go=d+vec2(sign(a.x)*.34,.04);float gm=(1.-smoothstep(.72,1.05,length(go/vec2(.66,.74))+(n1-.5)*.45))*smoothstep(.0,.2,a.w);gran=max(gran,gm);}
+  if(b.y>6.15&&b.y<6.25){vec2 o=d+vec2(sign(a.x)*.36,.02);float m=(1.-smoothstep(.62,1.05,length(o/vec2(.27,.42))+(n1-.5)*.4))*b.w;cap=max(cap,m*.9);capc=max(capc,m*.75);}
+  if(b.y>6.5){float an=atan(d.y,d.x)+k.x,hl2=q.y*(.72+.22*sin(an*3.+k.x));float vr=floor((b.y-7.)*10.+.5);if(vr<3.5)dark=max(dark,(1.-smoothstep(hl2*.55,hl2*1.15,l))*(vr>2.5?1.-b.w*.9:.96));
+   if(b.x>0.){float m=(1.-smoothstep(b.x*.74,b.x*1.12,ed))*b.w;cap=max(cap,m*.92);capc=max(capc,(1.-smoothstep(0.,b.x*.95,ed))*b.w);halo=max(halo,exp(-pow((rr-b.x*1.25)/(b.x*.35),2.))*b.w);}
+   float sp1=.075+.030*(an+3.14)/6.28*2.,vis=(1.-k.z)*exp(-rr*rr*.7);float cv=0.;for(int j=0;j<3;j++){float rj=sp1+float(j)*.042+sin(an*2.+float(j)*2.1)*.016;cv=max(cv,1.-smoothstep(.004,.013,abs(l-rj)));}if(vr>.5&&vr<1.5){cv=0.;for(int j=0;j<4;j++){float t=an/6.2832+float(j);cv=max(cv,1.-smoothstep(.006,.016,abs(l-(.045+t*.052))));}vis=(1.-k.z)*exp(-rr*rr*.45);}
+   if(vr>1.5&&vr<2.5){float dt2=0.;for(int j=0;j<13;j++){float f=float(j),aa=f*2.4+k.x;vec2 oo=q.y*.75*sqrt((f+.5)/13.)*vec2(cos(aa),sin(aa));dt2=max(dt2,1.-smoothstep(.008,.016,length(d-oo)));}cv=0.;dark=max(dark,dt2*(1.-k.z));}
+   if(vr>3.5){float ca=cos(k.x),sa=sin(k.x);vec2 w=vec2(ca*d.x+sa*d.y,-sa*d.x+ca*d.y);float yy=.10*sin(w.x*8.)+.05*sin(w.x*17.+1.);cv=(1.-smoothstep(.007,.019,abs(w.y-yy)*.86))*(1.-smoothstep(.36,.43,abs(w.x)));cv=max(cv,(1.-smoothstep(.006,.017,abs(w.y+yy*.8-.06)*.86))*(1.-smoothstep(.24,.30,abs(w.x-.06))));vis=(1.-k.z)*1.25;}
+   und=max(und,cv*vis);}
   if(b.y>4.5||q.z>.01||c.y>.5){float L=max(a.z*.80,.24),gs=min(1.,L/.52),xe=-L+2.*L*q.z,ay=abs(d.y+(n2-.5)*.012);
    float cm=(1.-smoothstep(.12,.34,ed))*b.w*.72*step(4.5,b.y)*step(b.y,5.5);cap=max(cap,cm);capc=max(capc,cm*.55);
    if(q.z>.01){float md=(xe-L)*.5,hl=max((xe+L)*.5,.01),t=(d.x-md)/hl;if(abs(t)<1.){float ln=sqrt(1.-t*t),wd=q.w*.155*gs*ln+.003;wnd=max(wnd,1.-smoothstep(wd*.75,wd+.014,ay));lip=max(lip,ln*exp(-pow((ay-wd-.03)/.045,2.)));slo=1.-k.z;}}
@@ -456,7 +475,11 @@ void main(){vec2 p=vW.xy;if(uNose>1.5){if(toeR(p)>.985||p.y>3.62)discard;}else{v
  al*=mix(vec3(1.),vec3(1.02,.70,.66),clamp(M.r*1.6-.72,0.,1.)*.7+M.b*.55);
  float dkr=1.-smoothstep(.2,.55,uTone.x);
  if(uNose>1.5){float sd=nSD(p),sm=smoothstep(.5,1.5,abs(p.x));red+=.20*exp(-pow(max(sd,0.)/.55,2.))*(.35+.65*sm)*uAmb*6.*(.7+.6*f1)+.05*smoothstep(-1.6,-3.6,p.y);float c=p.y-2.62+.035*p.x*p.x;al*=mix(vec3(1.),vec3(.84,.70,.62),.55*exp(-c*c/.22)*(1.-smoothstep(1.2,2.3,abs(p.x))));al*=vec3(1.05,1.03,1.0);}
- al*=mix(vec3(1.),vec3(.40,.36,.42),clamp(und,0.,1.)*.62);
+ al*=mix(vec3(1.),vec3(.40,.36,.42),clamp(und*.62,0.,.82)*1.);
+ if(uNose>.5&&uNose<1.5){float tp=exp(-dot(p-vec2(0.,-1.45),p-vec2(0.,-1.45))/1.5),wg=exp(-dot(vec2(abs(p.x)-1.25,p.y+1.7),vec2(abs(p.x)-1.25,p.y+1.7))/.45);nz=clamp(exp(-p.x*p.x/1.9)*smoothstep(-2.6,-1.6,p.y)+wg,0.,1.);
+  red+=(tp*.10+wg*.13)*(.55+.9*f1)+M.b*wg*.6+.20*exp(-pow((length((vec2(abs(p.x),p.y)-vec2(1.12,-1.66))/vec2(1.,.94))-1.03)/.16,2.))*smoothstep(-.1,.5,(abs(p.x)-1.12)+(p.y+1.66)*.42);
+  float po=smoothstep(.30,.75,max(d1.a,d2.a*.8))*nz;al*=mix(vec3(1.),vec3(.60,.44,.36),po*.50*(1.-cap)*(1.-ps));
+  float nh=1.-smoothstep(.62,1.12,nst(p));al=mix(al,vec3(.045,.010,.008),nh);nho=nh;al*=mix(vec3(1.),vec3(.88,.62,.58),(1.-smoothstep(1.0,1.6,nst(p)))*.6);}
  float rm=clamp(red*(.72+f2*.62),0.,1.);al=mix(al,al*vec3(.96,.385,.40)+vec3(.05,.0,.0)*dkr,rm);al*=mix(vec3(1.),vec3(.93,.58,.60),halo*.65);al*=mix(vec3(1.),vec3(.70,.50,.42),Am.a*.75);
  al*=mix(vec3(1.),vec3(.66,.36,.52),clamp(purple*(.55+n1*.9),0.,1.)*1.0);
  al*=mix(1.,.80+.32*d1.z,.55*ds);al*=mix(vec3(1.),vec3(.88,.70,.66),d1.a*.34*ds);
@@ -466,8 +489,8 @@ void main(){vec2 p=vW.xy;if(uNose>1.5){if(toeR(p)>.985||p.y>3.62)discard;}else{v
  al=mix(al,vec3(.13,.02,.017),pit*(1.-dark)*.85);
  if(uBeard>.5){float bz=.62+.55*fbm(p*.55+5.);al*=mix(vec3(1.),vec3(.66,.71,.79),.62*bz);vec2 q2=p*13.+vec2(vn(p*4.),vn(p*4.+7.))*.9,ic=floor(q2);vec2 o2=vec2(h21(ic),h21(ic+3.7))*.6+.2;float ds2=length(fract(q2)-o2);al*=1.-.42*bz*(1.-smoothstep(.05,.20,ds2))*step(.18,h21(ic+9.));}
  al=mix(al,vec3(.25,.05,.03),clamp(crust,0.,1.)*.75);
- al=mix(al,al*vec3(1.0,.42,.42),clamp(lip,0.,1.)*.7);al=mix(al,mix(mix(vec3(.36,.035,.03),vec3(.20,.012,.012),n1),vec3(.62,.44,.16),slo*.8*smoothstep(.30,.78,n1*.75+n2*.25)),wnd);wet=max(wet,wnd*.92);
- if(uNose>1.5){float sd=nSD(p),bd2=smoothstep(-.02,-.16,sd)*smoothstep(-2.70,-2.42,p.y+abs(p.x)*.05);al=mix(al,vec3(.60,.17,.15)*(.8+.4*n1),bd2*.85);wet=max(wet,bd2*.55);float gv=exp(-pow((sd+.20)/.07,2.))*smoothstep(-2.5,-2.0,p.y);al*=1.-gv*.45;}
+ al=mix(al,al*vec3(1.0,.42,.42),clamp(lip,0.,1.)*.7);al=mix(al,mix(mix(vec3(.36,.035,.03),vec3(.20,.012,.012),n1),vec3(.62,.44,.16),slo*.8*smoothstep(.30,.78,n1*.75+n2*.25)),wnd);wet=max(wet,wnd*.92);if(gran>0.){float gc=fbm(p*11.),gd=vn(p*26.);al=mix(al,mix(vec3(.40,.020,.026),vec3(.74,.13,.11),smoothstep(.3,.7,gc))*(.80+.40*gd),gran*.93);wet=max(wet,gran*.85);}
+ if(uNose>1.5){float sd=nSD(p),bd2=smoothstep(-.02,-.16,sd)*smoothstep(-2.70,-2.42,p.y+abs(p.x)*.05)*(1.-gran)*(1.-cap*.95);al=mix(al,vec3(.60,.17,.15)*(.8+.4*n1),bd2*.85);wet=max(wet,bd2*.55);float gv=exp(-pow((sd+.20)/.07,2.))*smoothstep(-2.5,-2.0,p.y);al*=1.-gv*.45*(1.-gran);}
  al=mix(al,vec3(.075,.035,.25),clamp(mrk,0.,1.)*.86);
  al=mix(al,mix(vec3(.74,.55,.25),vec3(.87,.78,.55),clamp(n1*1.1-.15+F.r*4.,0.,1.)),ps*mix(.62,.96,smoothstep(.02,.10,F.r)));
  al=mix(al,mix(vec3(.42,.015,.01),vec3(.17,.004,.004),smoothstep(.02,.13,F.g)),bd*.93*(1.-ps*.35));
@@ -475,11 +498,12 @@ void main(){vec2 p=vW.xy;if(uNose>1.5){if(toeR(p)>.985||p.y>3.62)discard;}else{v
  /* แสงซึมใต้ผิว: แดงนุ่มกว่าเขียวและน้ำเงิน */
  vec3 Nr=normalize(mix(Nn,Ng,.75*sss)),Nb=normalize(mix(Nn,Ng,.32));
  vec3 wr=vec3(.42,.17,.10)*sss;
- float ks=1.;{float z0=pimH(p);for(int k=1;k<=5;k++){float t=float(k)*.075;ks=min(ks,.5+.5*clamp((z0+t*L1.z/length(L1.xy)*.62+.012-pimH(p+normalize(L1.xy)*t))/(t*.34+.02),-1.,1.));}ks=smoothstep(0.,1.,ks);ks=mix(1.,ks,.72);}
+ float ks=1.;{float z0=pimH(p);for(int k=1;k<=5;k++){float t=float(k)*.075;ks=min(ks,.5+.5*clamp((z0+t*L1.z/length(L1.xy)*.62+.012-pimH(p+normalize(L1.xy)*t))/(t*.34+.02),-1.,1.));}ks=smoothstep(0.,1.,ks);ks=mix(1.,ks,.72);if(uNose>.5&&uNose<1.5){float s2=1.,z1=baseH(p);for(int k=1;k<=6;k++){float t=float(k)*.24;s2=min(s2,.5+.5*clamp((z1+t*L1.z/length(L1.xy)*.80+.03-baseH(p+normalize(L1.xy)*t))/(t*.30+.03),-1.,1.));}ks*=mix(1.,smoothstep(0.,1.,s2),.45);}}
  vec3 ks3=vec3(pow(ks,.55),ks,ks);
  vec3 a1=vec3(dot(Nr,L1),dot(Nb,L1),dot(Nn,L1)),a2=vec3(dot(Nr,L2),dot(Nb,L2),dot(Nn,L2));
  vec3 lit=max((a1+wr)/(1.+wr),0.)*vec3(1.12,1.06,.98)*ks3+max((a2+wr)/(1.+wr),0.)*vec3(.20,.24,.30);
  lit+=mix(vec3(.13,.11,.11),vec3(.15,.16,.175),Ng.z*.5+.5*Nn.y+.2);
+ if(uNose>.5&&uNose<1.5)lit+=vec3(.150,.118,.110)*(.6+.4*Ng.z);
  if(uNose>1.5){float q=toeR(p);lit*=mix(vec3(1.),vec3(.58,.47,.44),smoothstep(.88,1.0,q));}
  float ao=(1.-clamp(F.b,0.,.72))*mix(1.,.62+.50*d1.z,ds*.7);
  float s1=sr.x>0.?(1.-smoothstep(sr.x*.5,sr.x*2.3+sr.y,seg(p,S1)))*sr.w:0.,s2=sr.z>0.?(1.-smoothstep(sr.z*.5,sr.z*2.3+sr.y,seg(p,S2)))*sr.w:0.;
@@ -487,7 +511,7 @@ void main(){vec2 p=vW.xy;if(uNose>1.5){if(toeR(p)>.985||p.y>3.62)discard;}else{v
  lit*=ao*mix(vec3(sh),vec3(sqrt(sh),sh,sh),.32);
  vec3 c=al*lit;
  /* ผิวมัน + ของเหลวเงา */
- float oil=.85+M.a*1.25+smth*.35;
+ float oil=(.85+M.a*1.25+smth*.35+nz*.55)*(1.-nho*.9);
  float ro=mix(mix(.47,.33,clamp(smth*.75+M.a*.55,0.,1.)),.13,wet);ro=mix(ro,.21,smth*smth*.85);ro=mix(ro,.19,cap*.9);
  float f0=mix(.030,.046,max(wet,cap));vec3 Ns=normalize(mix(Nn,Ng,.12));
  float sp=(ggx(Ns,v,L1,ro,f0)*5.2+ggx(Ns,v,L1,min(ro*1.8,1.),f0)*2.0+ggx(Ns,v,L2,max(ro,.3),f0)*.8)*oil*mix(ks,1.,.25)*mix(1.,.35+.95*d1.z,ds);
@@ -499,14 +523,16 @@ void main(){vec2 p=vW.xy;if(uNose>1.5){if(toeR(p)>.985||p.y>3.62)discard;}else{v
 const skin=new T.Mesh(new T.PlaneGeometry(2*W,2*W,230,230),skinM);skin.frustumCulled=false;scene.add(skin);
 /* สูตรความสูงฝั่ง JS ให้ตรงกับเชดเดอร์ */
 const E=Math.exp;
+const sxJ=(a,b,k)=>{const h=clamp(.5+.5*(a-b)/k);return mix(b,a,h)+k*h*(1-h)},elJ=(x,y,h)=>{const d=x*x+y*y;return h*Math.pow(Math.max(1-d,0),.52)-1.1*Math.max(d-1,0)},nstJ=(x,y)=>{const a=Math.abs(x)-.6,b=y+2.4;return Math.hypot((a*.88-b*.47)/.36,(a*.47+b*.88)/.2)};
+const noseH=(x,y)=>{const ax=Math.abs(x),up=1-ss(-.7,4.6,y);let z=.62*E(-x*x/3.4)*ss(-3.1,-1,y)+mix(.42,1.42,up)*E(-Math.pow(ax/mix(1.0,1.18,up),2))*ss(-2.5,-1.2,y)-.1*E(-(((y-3.3)/1.1)**2))*E(-x*x/.8);z=sxJ(z,elJ(x/1.12,(y+1.42)/1.14,2.55),.62);const wx0=ax-1.12,wy0=y+1.66;z=sxJ(z,elJ(wx0/.88,wy0/.82,1.62),.44);const d=Math.hypot(wx0,wy0/.94),m=ss(-.10,.55,wx0*.95+wy0*.42);z-=.15*E(-(((d-1.03)/.17)**2))*m;z-=.95*E(-Math.pow(nstJ(x,y),3.2));const lp=1-ss(-3.25,-2.75,y);z+=lp*(.045*E(-(((ax-.44)/.3)**2))-.05*E(-x*x/.12));const nl=y+1.35+1.05*(ax-2)+.12*(ax-2)*(ax-2);return z+.13*ss(-.5,.35,nl)*ss(1.3,3.5,ax)*E(-Math.max(nl,0)*.35)-.05*E(-nl*nl/.05)*ss(1.75,2.2,ax)};
 const toeW=y=>2.8-.42*ss(-.6,2.5,y)+.55*ss(2.6,5.2,y)+.05*Math.sin(y*1.3),toeR=(x,y)=>Math.hypot((x+.1*ss(0,4,y))/toeW(y),Math.min(y+1.15,0)/2.86);
 const toe0=(x,y)=>-.62+(2.78-.22*ss(-.4,2.2,y)+.28*ss(2.4,4.6,y))*Math.sqrt(1-Math.pow(clamp(toeR(x,y),0,.9995),2.5));
 const nSD=(x,y)=>{const a=Math.abs(x)-.71,b=Math.abs(y+.85)-.87;return Math.min(Math.max(a,b),0)+Math.hypot(Math.max(a,0),Math.max(b,0))-1.15};
 const toeH=(x,y)=>{const ax=Math.abs(x),sd=nSD(x,y),c=y-2.62+.035*x*x-.05*Math.sin(x*2.3);return toe0(x,y)+mix(.29,.20,ss(.2,1,y))*E(-(((sd-.03)/(sd<0?.24:.40))**2))*ss(-2.95,-1.9,y)+.15*E(-(((y+3.1)/.28)**2))*(1-ss(1.2,2,ax))+(.06*E(-c*c/.5)-.06*E(-c*c/.0045))*(1-ss(1.3,2.35,ax))};
 /* แผ่นเล็บ: CX=แนวตัด */
-const CX=1.32,NW=1.80,NY=[-2.72,1.15],nTop=(x,y)=>toe0(x,y)+.115-.34*ss(1.15,1.8,Math.abs(x))-.11*ss(-.40,-.02,nSD(x,y))*ss(-1.8,-.6,y),nEdge=x=>NY[0]+.50*Math.pow(Math.abs(x)/NW,2.3),nEnd=x=>{const a=Math.max(0,Math.abs(x)-.71);return .02+Math.sqrt(Math.max(.02,1.3225-a*a))-.03};
+let CX=1.32;const NW=1.80,NY=[-2.72,1.15],nTop=(x,y)=>toe0(x,y)+.115-.34*ss(1.15,1.8,Math.abs(x))-.11*ss(-.40,-.02,nSD(x,y))*ss(-1.8,-.6,y),nEdge=x=>NY[0]+.50*Math.pow(Math.abs(x)/NW,2.3),nEnd=x=>{const a=Math.max(0,Math.abs(x)-.71);return .02+Math.sqrt(Math.max(.02,1.3225-a*a))-.03};
 const onNail=(x,y)=>U.uNose.value>1.5&&y<nEnd(x)&&y>nEdge(x)&&Math.abs(x)<NW&&(Math.abs(x)<CX||!pims.some(p=>p.t==='nail'&&p.sd===Math.sign(x)&&p.ext>0));
-const bH=(x,y)=>{if(U.uNose.value>1.5)return toeH(x,y);let z=-U.uK.value.x*x*x-U.uK.value.y*y*y;if(U.uNose.value>.5){const up=ss(0,1,(4.6-y)/6),dn=ss(-5.2,-1.7,y),w=mix(.95,1.35,up);z+=mix(.7,2.1,up)*dn*E(-x*x/(2*w*w));z+=.55*E(-(x*x+(y+1.5)*(y+1.5))/1.7);const q=Math.abs(x)-1.75,r=y+2.1;z+=.95*E(-(q*q*1.5+r*r*1.1))}return z};
+const bH=(x,y)=>{if(U.uNose.value>1.5)return toeH(x,y);let z=-U.uK.value.x*x*x-U.uK.value.y*y*y;if(U.uNose.value>.5)z+=noseH(x,y);return z};
 const Hz=(x,y)=>{let z=bH(x,y);for(let i=0;i<N;i++){const a=U.A.value[i];if(a.z<=0)continue;const dx=x-a.x,dy=y-a.y,r=a.z,d2=dx*dx+dy*dy;if(d2>7*(r+.35)*(r+.35))continue;const b=U.B.value[i],c=U.C.value[i],D=U.D.value[i],s=c.x,g=c.z,l=Math.sqrt(d2),rr=Math.hypot(dx*(1+s*.62),dy*(1-s*.12))/r;
  z+=a.w*E(-Math.pow(rr,2.5))*(1+s*.6+g*.45);{const L=Math.max(r*.8,.24),gs=Math.min(1,L/.52),xe=-L+2*L*D.z;if(D.z>.01){const md=(xe-L)*.5,hl=Math.max((xe+L)*.5,.01),q=(dx-md)/hl;if(Math.abs(q)<1){const ln=Math.sqrt(1-q*q),wd=D.w*.155*gs*ln+.003,ay=Math.abs(dy);z+=-(.022+.27*D.w*gs)*ln*(1-ss(wd*.5,wd+.024,ay))+(.012+.026*D.w)*ln*E(-(((ay-wd-.04)/.036)**2))}}}if(b.y>3.5&&b.y<4.5){const e=U.E.value[i];for(let j=0;j<9;j++){const o=dotc(j,r,e.x,s),q=Math.hypot(dx-o[0],dy-o[1])/o[2];z+=e.z*9<=j+.5?o[2]*.85*E(-Math.pow(q,2.8)):-.035*E(-q*q*3)}}if(b.x>0)z+=a.w*.42*E(-Math.pow(rr/(b.x*.94),3.2));if(s>0){const e=Math.abs(dx)-(r+.24)*(1-s*.3);z-=s*.24*E(-(e*e+dy*dy)/.05)+s*.06*E(-d2/(r*r*5))}if(g>0){const o=r*1.25;z-=g*.15*E(-(((l-o)/.085)**2))+g*.05*E(-d2/(o*o*3))}}return onNail(x,y)?Math.max(z,nTop(x,y)):U.uNose.value>1.5&&toeR(x,y)>.985?-.56:z};
 const dotc=(j,r,sd,s)=>{const an=j*2.39996+sd,fr=v=>v-Math.floor(v),q=fr(Math.sin(j*12.9+sd*7)*43.7),R=r*.92*Math.sqrt((j+.35+q*.3)/9);return[R*Math.cos(an)*(1-s*.3),R*Math.sin(an),mix(.052,.088,fr(q*7.3))]};
@@ -651,16 +677,16 @@ const aim=(o,x,y,z,dir)=>{o.position.set(x,y,z);o.quaternion.setFromUnitVectors(
 /* ---------- สถานะเกม ---------- */
 let crit=[.55,.67],crits=0,zone=null,foc=null,tool='buds',mode='home',press=0,hold=false,yaw=0,pitch=0,zoom=1,busy=0,pt=null,before='',lastType=null,msgT=0,over=0,tl=0,time=0;
 const cs={t:V(0,0,0),d:14,y:0,p:0};
-const mk=(t,x,y,i)=>{const d=TY[t],k=rnd(.9,1.12);return{t,d,i,x,y,r:d.r*k,h:d.h*k,head:d.head,hv:1,red:d.red*rnd(.9,1.05),step:0,fill:1,pit:0,dmg:0,sq:0,ring:0,seed:rnd(6),pur:t==='cyst'?1:t==='boil'?.55:t==='nail'?.7:t==='hair'?.35:0,gone:0,...(t==='hair'?{ext:0}:{}),crust:0,heat:0,open:0,charge:1,done:false,heal:0,pr:t==='black'?d.r*.40:t==='giant'?.19:t==='cyst'||t==='boil'?.1:t==='milia'?.07:.075,rim:t==='black'||t==='giant'?1:0,st:[]}};
+const mk=(t,x,y,i,v)=>{const d=VR[t]?{...TY[t],...VR[t][v??0]}:TY[t],k=rnd(.9,1.12);return{t,d,i,x,y,r:d.r*k,h:d.h*k,head:d.head,hv:1,red:d.red*rnd(.9,1.05),step:0,fill:1,pit:0,dmg:0,sq:0,ring:0,seed:rnd(6),pur:t==='cyst'?1:t==='boil'?.55:t==='nail'?.7:t==='hair'?.35:0,gone:0,...(t==='hair'?{ext:0}:{}),crust:0,heat:0,open:0,charge:1,done:false,heal:0,pr:t==='black'?d.r*.40:t==='giant'?.19:t==='cyst'||t==='boil'?.1:t==='milia'?.07:.075,rim:t==='black'||t==='giant'?1:0,st:[]}};
 const sync=()=>{for(let i=0;i<N;i++){const p=pims[i];if(!p){U.A.value[i].set(0,0,0,0);continue}
  U.A.value[i].set(p.x,p.y,p.r,p.h);U.B.value[i].set(p.head,p.d.hc,p.red,p.hv);U.C.value[i].set(p.sq,p.mark||0,p.ring,p.pit);U.D.value[i].set(p.rim,p.pr,p.cut||0,p.gap||0);U.E.value[i].set(p.seed,p.pur,p.t==='fila'||p.t==='clus'?p.gone:p.t==='hair'?p.ext:p.wsh||0,p.crust)}};
-const place=(list)=>{pims=[];const big=t=>TY[t].r;for(const t of [...list].sort((a,b)=>big(b)-big(a))){let best=null,bs=-1;if(t==='nail'){const sd=pims.length%2?-1:1,q=mk(t,2.0*sd,-1.0,pims.length);Object.assign(q,{sd,ox:-.42*sd,clip:0,ext:0,x:2.0*sd});pims.push(q);continue}
- for(let k=0;k<160;k++){let x,y;if(U.uNose.value>1.5){x=rnd(-1.0,1.0);y=rnd(1.75,2.2)}else if(U.uNose.value){if(t==='fila'){x=rnd(-1.0,1.0);y=rnd(-2.0,1.4)}else{x=rnd(-2.2,2.2);y=rnd(-2.3,2.9)}}else{x=rnd(-2.3,2.3);y=rnd(-2.7,3.1)}
-  if((x/2.7)**2+(y/3.5)**2>1)continue;const m=Math.min(3,...pims.map(p=>Math.hypot(p.x-x,p.y-y)-(p.r+big(t))*1.1));if(m>bs){bs=m;best=[x,y]}if(bs>1.05&&k>12)break}pims.push(mk(t,best[0],best[1],pims.length))}};
+const place=(list)=>{pims=[];const big=t=>TY[t].r,bag={};for(const k in VR)bag[k]=VR[k].map((_,i)=>i).sort(()=>rnd()-.5);for(const t0 of [...list].sort((a,b)=>big(b.split(':')[0])-big(a.split(':')[0]))){const t=t0.split(':')[0],vr=VR[t]?(t0.includes(':')?+t0.split(':')[1]:bag[t].length?bag[t].pop():Math.floor(rnd(VR[t].length))):0;let best=null,bs=-1;if(t==='nail'){const sd=pims.length%2?-1:1,q=mk(t,2.0*sd,-1.0,pims.length,vr);Object.assign(q,{sd,ox:-.42*sd,clip:0,ext:0,x:2.0*sd});pims.push(q);continue}
+ for(let k=0;k<160;k++){let x,y;if(U.uNose.value>1.5){x=rnd(-1.0,1.0);y=rnd(1.75,2.2)}else if(U.uNose.value){if(t==='fila'){x=rnd(-1.6,1.6);y=rnd(-1.9,1.2)}else{x=rnd(-2.2,2.2);y=rnd(-2.1,2.9)}if(nrm(x,y).z<(t==='fila'?.70:.62)||nstJ(x,y)<2.3)continue}else{x=rnd(-2.3,2.3);y=rnd(-2.7,3.1)}
+  if((x/2.7)**2+(y/3.5)**2>1)continue;const m=Math.min(3,...pims.map(p=>Math.hypot(p.x-x,p.y-y)-(p.r+big(t))*1.1));if(m>bs){bs=m;best=[x,y]}if(bs>1.05&&k>12)break}pims.push(mk(t,best[0],best[1],pims.length,vr))}};
 const wipeAll=()=>{for(const p of pims)if(p.hb)p.hb.kill();for(const p of pims)if(p.gz)scene.remove(p.gz);for(const p of pims)if(p.sti)for(const g of p.sti){scene.remove(g);g.traverse(o=>o.geometry&&o.geometry.dispose())}while(strands.length)strands[0].kill();for(const d of drops)scene.remove(d.m);drops.length=0;clrF()};
-function setup(z,list){zone=z;wipeAll();U.uK.value.set(...z.K);U.uNose.value=z.nose||0;U.uTone.value.set(...z.tone);mac.go(rnd(40));amb.go(Math.floor(rnd(60)));U.uBeard.value=z.beard?1:0;U.uAmb.value=z.beard?.30:z.nose===2?.16:z.k==='back'?.75:1;place(list);mkNail(z.nose===2);sync();mkDrape();mkHair(z.nose?90:250,z.beard);foc=null;press=0;yaw=pitch=0;zoom=1;hold=false;busy=0;over=0;hushV();crits=0;failed=false;pain=0;goodT=redT=vT=0;$('cry').hidden=true;$('stx').hidden=true;vch=rnd()<.5?{f:1,s:1}:{f:1.62,s:1.16};left=12+list.reduce((a,t)=>a+(t==='boil'||t==='nail'?34:t==='cyst'||t==='giant'?15:11),0);wasOn=false;while(fly.length)scene.remove(fly.pop().m);$('lens').textContent='';$('crit').hidden=true;msgT=0;ptr.clear();$('pop').hidden=true}
+function setup(z,list){zone=z;wipeAll();U.uK.value.set(...z.K);U.uNose.value=z.nose||0;U.uTone.value.set(...z.tone);mac.go(rnd(40));amb.go(Math.floor(rnd(60)));U.uBeard.value=z.beard?1:0;U.uAmb.value=z.nose===1?.42:z.beard?.30:z.nose===2?.16:z.k==='back'?.75:1;place(list);mkNail(z.nose===2);sync();mkDrape();mkHair(z.nose?90:250,z.beard);foc=null;press=0;yaw=pitch=0;zoom=1;hold=false;busy=0;over=0;hushV();preN=0;crits=0;failed=false;pain=0;goodT=redT=vT=0;$('cry').hidden=true;$('stx').hidden=true;vch=rnd()<.5?{f:1,s:1}:{f:1.62,s:1.16};left=12+list.reduce((a,t)=>a+(t==='boil'||t.startsWith('nail')?34:t==='cyst'||t==='giant'?15:11),0);wasOn=false;while(fly.length)scene.remove(fly.pop().m);$('lens').textContent='';$('crit').hidden=true;msgT=0;ptr.clear();$('pop').hidden=true}
 const zl=z=>z.k==='mix'?{z:{...ZO[[0,2,3,4,5][Math.floor(rnd(5))]],k:'mix',n:'สุ่มไม่ซ้ำ',nose:0,K:[.022,.016]},l:Array.from({length:7},()=>null).map((_,i,a)=>(a.p=a.p||TK.filter(k=>k!=='nail').sort(()=>rnd()-.5))[i])}:{z,l:z.t};
-function start(z,practice){lastType=practice||null;const own={nail:'nail',hair:'beard'}[practice];let o=own?{z:{...ZO.find(q=>q.k===own),k:'prac',n:'ฝึก '+TY[practice].n},l:practice==='nail'?['nail','nail']:['hair','hair','hair']}:practice?{z:{...ZO[practice==='fila'?0:Math.floor(rnd(4)*.99)],k:'prac',n:'ฝึก '+TY[practice].n,nose:0,K:[.026,.018]},l:[practice,practice,practice]}:zl(z);zone0=z;setup(o.z,o.l);mode='play';ui();tool='buds';ui();sZoom();over=0;snapCam();before=shot();show();say()}
+function start(z,practice){lastType=practice||null;let pv=null;if(practice&&practice.includes(':')){[practice,pv]=practice.split(':')}const own={nail:'nail',hair:'beard'}[practice];let o=own?{z:{...ZO.find(q=>q.k===own),k:'prac',n:'ฝึก '+(pv!=null?VR[practice][pv].n:TY[practice].n)},l:pv!=null?(practice==='nail'?['nail:'+pv,'nail:'+pv]:['hair:'+pv,'hair:'+pv,'hair:'+pv]):practice==='nail'?['nail','nail']:['hair','hair','hair','hair']}:practice?{z:{...ZO[practice==='fila'?0:Math.floor(rnd(4)*.99)],k:'prac',n:'ฝึก '+TY[practice].n,nose:0,K:[.026,.018]},l:[practice,practice,practice]}:zl(z);zone0=z;setup(o.z,o.l);mode='play';ui();tool='buds';ui();sZoom();over=0;snapCam();before=shot();show();say()}
 let zone0=null;
 function shot(){const vis=Object.values(TO).flat().filter(o=>o.visible);vis.forEach(o=>o.visible=false);const h=hold;sync();if(fDirty)upF();const s=U.sr.value.w;U.sr.value.w=0;draw();const c=document.createElement('canvas');c.width=c.height=400;const v=V(0,0,bH(0,0)).project(cam),a=V(0,2.9,bH(0,2.9)).project(cam),cy=(1-v.y)/2*cv.height,cx=(v.x+1)/2*cv.width,rr=Math.min(Math.abs(a.y-v.y)/2*cv.height,cv.width/2,cy,cv.height-cy);c.getContext('2d').drawImage(cv,cx-rr,cy-rr,rr*2,rr*2,0,0,400,400);vis.forEach(o=>o.visible=true);U.sr.value.w=s;return c.toDataURL('image/jpeg',.86)}
 /* ---------- กล้อง ---------- */
@@ -669,6 +695,7 @@ const size=()=>{VWp=innerWidth;VH=innerHeight;R.setPixelRatio(pr);R.setSize(VWp,
 const goal=()=>{const f=Math.tan(17*Math.PI/180);if(mode==='home')return{t:V(0,-1.5,.3),d:Math.max(3.9/(f*cam.aspect),9),y:Math.sin(time*.25)*.22,p:-.12,off:.17};
  if(foc){const p=foc,z=bH(p.x,p.y),w=p.sd?1.95:.72+p.r*1.25,n=nrm(p.x,p.y);return{t:V(p.x-(p.sd||0)*.5,p.y-(p.sd?.38:.05),z+p.h*.6+.12),d:Math.max(w/f/.62,w*.92/(f*cam.aspect))*zoom,y:yaw+(p.sd?p.sd*.16:n.x*.75),p:-.66+pitch-n.y*.5,off:.115}}
  if(U.uNose.value>1.5)return{t:V(0,-.55,.55),d:Math.max(4.35/(f*.80),3.35/(f*cam.aspect))*zoom,y:yaw+.20,p:pitch-.46,off:.05};
+ if(U.uNose.value>.5)return{t:V(0,-.35,.75),d:Math.max(4.6/(f*.80),3.55/(f*cam.aspect))*zoom,y:yaw+.17,p:pitch-.24,off:.045};
  return{t:V(0,-.1,U.uNose.value?1:0),d:Math.max(4.7/(f*.80),3.75/(f*cam.aspect))*zoom,y:yaw,p:pitch,off:.045}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const setCam=(g,k)=>{cs.t.lerp(g.t,k);cs.d=mix(cs.d,g.d,k);cs.y=mix(cs.y,g.y,k);cs.p=mix(cs.p,g.p,k);cs.o=mix(cs.o||0,g.off,k);
@@ -683,7 +710,7 @@ const sIcon=()=>$('snd').innerHTML=save.mute?IC.soff:IC.son;$('back').innerHTML=
 const homeUI=()=>{$('zones').innerHTML=ZO.map((z,i)=>`<button id="z-${z.k}" data-i="${i}">${z.i||face(z.m)}<b>${z.n}</b><span class="st">${stars(save.s[sKey(z.k)]||0)}</span></button>`).join('');$('book').innerHTML=IC.book+'สมุดสิว ฝึกทีละแบบ';$('diff').innerHTML=DF.map((d,i)=>`<button id="d-${i}" data-d="${i}" aria-pressed="${i===save.diff}">${d.n}</button>`).join('');$('dd').textContent=df().d};
 const show=()=>{$('home').hidden=mode!=='home';$('game').hidden=mode==='home'};
 const bic={pust:spot(24,24,14),black:'<circle cx="24" cy="24" r="10" fill="#d99a7c"/><circle cx="24" cy="24" r="6" fill="#24140f"/>',closed:'<circle cx="24" cy="24" r="12" fill="#f3c9ae"/><circle cx="22" cy="21" r="5" fill="#fbe5d3"/>',papule:'<circle cx="24" cy="24" r="17" fill="#e98b76"/><circle cx="24" cy="24" r="11" fill="#d5402f"/>',cyst:'<circle cx="24" cy="24" r="20" fill="#d86a5c"/><circle cx="24" cy="24" r="14" fill="#a62c39"/><path d="M15 18c2-5 6-7 11-7" stroke="#ffd9d6" stroke-width="3" fill="none" stroke-linecap="round"/>',milia:'<circle cx="16" cy="19" r="5" fill="#fffdf2" stroke="#d9a487" stroke-width="2"/><circle cx="31" cy="24" r="6" fill="#fffdf2" stroke="#d9a487" stroke-width="2"/><circle cx="20" cy="33" r="4" fill="#fffdf2" stroke="#d9a487" stroke-width="2"/>',fila:[...Array(15)].map((_,i)=>{const r=16*Math.sqrt((i+.5)/15),a=i*2.4;return`<circle cx="${(24+r*Math.cos(a)).toFixed(1)}" cy="${(24+r*Math.sin(a)).toFixed(1)}" r="1.7" fill="#3a2119"/>`}).join(''),boil:'<circle cx="24" cy="24" r="21" fill="#dd6a5e"/><circle cx="24" cy="24" r="14" fill="#b5303a"/><ellipse cx="24" cy="24" rx="5" ry="4" fill="#ffe6a0"/><path d="M10 24h7M31 24h7" stroke="#3b2a7a" stroke-width="2.400" stroke-dasharray="3 2"/>',clus:'<circle cx="24" cy="24" r="20" fill="#e58a80"/>'+[[17,17,4],[27,14,3],[33,22,4.4],[23,25,5],[15,29,3.2],[29,33,4]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#fff6e0" stroke="#c4473d" stroke-width="1.6"/>`).join(''),hair:'<circle cx="24" cy="24" r="17" fill="#dd8f7c"/><path d="M12 24c0-15 24-15 24 0s-19 13-19 1 14-9 14 0-9 6-9 0 5-3 5 0" fill="none" stroke="#1d100c" stroke-width="2" stroke-linecap="round"/>',nail:'<path d="M10 48V22C10 8 38 8 38 22v26z" fill="#d99a7c"/><path d="M15 34V23c0-9 18-9 18 0v11c-5 2-13 2-18 0z" fill="#ffe9df"/><ellipse cx="35" cy="28" rx="5" ry="9" fill="#d5402f"/><ellipse cx="34" cy="27" rx="1.600" ry="3" fill="#fff0bd"/>',giant:'<circle cx="24" cy="24" r="18" fill="#cf8b6e"/><circle cx="24" cy="24" r="12" fill="#1d100c"/><path d="M18 20c3-4 7-4 10-2" stroke="#6b4a35" stroke-width="2.4" fill="none"/>'};
-$('bl').innerHTML=TK.map(k=>`<li><button data-k="${k}">${S('<rect width="48" height="48" rx="13" fill="#eab596"/>'+bic[k])}<div><b>${TY[k].n}</b><span>${TY[k].d}</span></div><em>ฝึก</em></button></li>`).join('');
+$('bl').innerHTML=TK.map(k=>`<li><button data-k="${k}">${S('<rect width="48" height="48" rx="13" fill="#eab596"/>'+bic[k])}<div><b>${TY[k].n}</b><span>${TY[k].d}</span></div><em>${VR[k]?'สุ่ม':'ฝึก'}</em></button>${VR[k]?`<div class="vs">${VR[k].map((v,i)=>`<button data-k="${k}:${i}"><b>${v.n}</b><span>${v.vd}</span></button>`).join('')}</div>`:''}</li>`).join('');
 const ui=()=>{$('zn').textContent=foc?foc.d.n:zone.n;$('dots').innerHTML=pims.map(p=>`<i class="${p.done?'d':''}"></i>`).join('');
  $('pins').innerHTML=pims.map(p=>p.done?'':`<button data-p="${p.i}" tabindex="-1" aria-hidden="true"></button>`).join('');
  const w=foc&&!foc.done?need(foc):null;for(const k of TI){$('t-'+k).setAttribute('aria-pressed',k===tool);$('t-'+k).classList.toggle('want',k===w)}};
@@ -692,8 +719,8 @@ const say=(m,bad)=>{const e=$('hint');e.className=bad?'bad':'';if(m){e.textConte
  if(foc.done){e.innerHTML='<b>เรียบร้อย</b>ผิวกำลังฟื้นตัว';return}
  const w=need(foc);e.innerHTML=`<b>${tool===w?'ใช้'+TL[tool]:'แนะนำ'+TL[w]+' หรือใช้อะไรก็ได้'}</b>${tool==='buds'&&big(foc)?'กดแล้วปล่อยเป็นจังหวะ ปล่อยตรงแถบขาว':HOW[tool]}`};
 const setTool=k=>{tool=k;press=0;hold=false;ui();say();sTool(k)};
-const focus=p=>{sZoom();foc=p;yaw=pitch=0;zoom=1;press=0;ui();say()};
-const unfocus=()=>{foc=null;yaw=pitch=0;zoom=1;press=0;hold=false;ui();say()};
+const focus=p=>{sZoom();vPre();foc=p;yaw=pitch=0;zoom=1;press=0;ui();say()};
+const unfocus=()=>{if(curV&&lastV.startsWith('pre'))hushV();foc=null;yaw=pitch=0;zoom=1;press=0;hold=false;ui();say()};
 const goHome=()=>{$('res').hidden=$('bk').hidden=true;setup(ZO[2],['pust','cyst','clus','papule','pust','black','closed']);mode='home';homeUI();show();snapCam()};
 $('zones').onclick=e=>{const b=e.target.closest('button');if(b){audio();start(ZO[+b.dataset.i])}};
 $('book').onclick=()=>{audio();sUI();$('bk').hidden=false};$('bc').onclick=()=>{sUI();$('bk').hidden=true};
@@ -729,7 +756,7 @@ const next=(p,m)=>{wasOn=false;p.burst=0;hold=false;press=Math.min(press,.3);ui(
 const drainable=p=>p.open||p.ext>=1||(p.cut||0)>.5||['pust','black','fila','clus'].includes(p.t)||((p.t==='papule'||p.t==='giant')&&p.heat>=1);
 const sewn=p=>!(p.cut>0)||(p.sn&&p.sk>=p.sn),fillDone=p=>p.fill<=0&&sewn(p)&&!(p.ext<1);
 /* เครื่องมือที่แนะนำตามสภาพจริงของสิวตอนนั้น */
-const need=p=>{if(p.t==='hair'&&p.ext<1&&!(p.cut>0&&p.cut<1))return'hook';if(p.sd&&p.ext<1&&!(p.cut>0&&p.cut<1))return p.clip>=1?'tweez':p.numb?'clip':'numb';if(p.sd&&p.fill<=0&&sewn(p))return p.wsh>=1?'wrap':'saline';if(p.cut>0&&p.cut<1&&!p.sn)return'knife';if(p.fill>0){if(drainable(p))return p.t==='giant'&&!(p.cut>0)?'tweez':p.t==='black'||p.t==='closed'?'loop':'buds';return p.t==='papule'||p.t==='giant'?'warm':p.t==='boil'?(p.numb?'knife':'numb'):'needle'}
+const need=p=>{if(p.t==='hair'&&p.ext<1&&!(p.cut>0&&p.cut<1))return'hook';if(p.d.hm&&!p.hmD&&p.numb&&!(p.clip>0))return'needle';if(p.sd&&p.ext<1&&!(p.cut>0&&p.cut<1))return p.clip>=1?'tweez':p.numb?'clip':'numb';if(p.sd&&p.fill<=0&&sewn(p))return p.wsh>=1?'wrap':'saline';if(p.cut>0&&p.cut<1&&!p.sn)return'knife';if(p.fill>0){if(drainable(p))return p.t==='giant'&&!(p.cut>0)?'tweez':p.t==='black'||p.t==='closed'?'loop':'buds';return p.t==='papule'||p.t==='giant'?'warm':p.t==='boil'?(p.numb?'knife':'numb'):'needle'}
  if(p.t==='boil'&&!(p.wsh>=1)&&!(p.sk>0))return'saline';return sewn(p)?'pad':'suture'};
 const newStrand=(p,o={})=>{const s=new Strand({x:p.x+(o.dx||0),y:p.y+(o.dy||0)},{rad:p.d.rad,col:plugCol(p),max:Math.ceil(p.d.len/(o.seg||.055))+4,...o});p.st.push(s);return s};
 const lastS=p=>{const q=p.st[p.st.length-1];return q&&!q.free&&!q.dead?q:null};
@@ -765,7 +792,7 @@ function act(p,dt){const w=tool,on=hold,z=zones[w],n=nrm(p.x,p.y);
  if(on&&press>z[1]&&save.diff!==0)hurt(p,dt*(press-z[1]+.12)*2.6);
  if(w==='numb'){squish(on?.12:0,.8);if(press>=z[0]&&on&&!p.hit){p.hit=1;sPrick();if(!p.numb){p.numb=1;cry(1,'อุ๊ย!');say('ยาเข้าแล้ว ปล่อยมือได้');ui()}else say('ชาอยู่แล้ว')}if(p.numb===1&&!on){p.numb=2;relief('ชาแล้ว ไม่รู้สึกเลย');next(p)}return}
  if(w==='hook'){p.hk=on;squish(on?press*.08:0,.6);if(on&&press>=z[0]&&!p.hit){p.hit=1;sPrick();if(p.t==='hair'&&!p.open){p.open=1;p.pit=.06;p.hb=new HairB(p);sPluck();if(!p.numb)cry(1,'จี๊ด!');say('เกี่ยวติดแล้ว ปล่อย แล้วกดค้างลากขึ้น');ui()}else if(p.open||(p.cut||0)>0||p.fill<=0){hurt(p,.05,p.sd?'เกี่ยวโดนเนื้อแล้ว':'ไม่มีอะไรให้เกี่ยวแล้ว');pour(false,p.x,p.y,.05,.05)}else{openP(p,1);if(p.t==='papule'&&p.heat<1)hurt(p,.06,'ยังไม่สุก แต่เกี่ยวเปิดได้แล้ว');else say('เกี่ยวเปิดหัวแล้ว');ui()}}return}
- if(w==='needle'){if(on&&press>=z[0]&&!p.hit){p.hit=1;sPrick();if(p.open||(p.cut||0)>0||p.fill<=0){hurt(p,.05,'จิ้มซ้ำแล้วเจ็บนะ');pour(false,p.x+rnd(-.05,.05),p.y,.05,.05)}else{const rough=p.t==='papule'&&p.heat<1;openP(p,1);if(p.t==='hair'){p.hb=new HairB(p);sPluck()}if(rough){hurt(p,.06,'ยังไม่สุก แต่เจาะเปิดได้แล้ว');pour(false,p.x,p.y,.09,.07)}else say('เปิดหัวแล้ว ปล่อยมือได้');if(p.t==='giant')p.hv=1;ui()}}return}
+ if(w==='needle'){if(on&&press>=z[0]&&!p.hit&&p.d.hm&&!p.hmD){p.hit=1;p.hmD=1;sPrick();sPop();for(let i=0;i<22;i++)drop('b',p.x-p.sd*.9,p.y+.2,V(0,0,1),rnd(1.6,4),rnd(.014,.036));pour(false,p.x+p.ox,p.y,.22,.10);throwAt(p,'r',4);relief('หายปวดตุบ ๆ เลย~',1);say('เลือดคั่งใต้เล็บระบายออกแล้ว');return}if(on&&press>=z[0]&&!p.hit){p.hit=1;sPrick();if(p.open||(p.cut||0)>0||p.fill<=0){hurt(p,.05,'จิ้มซ้ำแล้วเจ็บนะ');pour(false,p.x+rnd(-.05,.05),p.y,.05,.05)}else{const rough=p.t==='papule'&&p.heat<1;openP(p,1);if(p.t==='hair'){p.hb=new HairB(p);sPluck()}if(rough){hurt(p,.06,'ยังไม่สุก แต่เจาะเปิดได้แล้ว');pour(false,p.x,p.y,.09,.07)}else say('เปิดหัวแล้ว ปล่อยมือได้');if(p.t==='giant')p.hv=1;ui()}}return}
  /* บีบด้วยสำลีก้านหรือที่กดสิว */
  let fl=0;
  if(p.fill<=0){if(on&&press>z[0]){hurt(p,dt*.10,'ไม่มีอะไรออกแล้ว');}squish(on?press*.1:0,press);return}
@@ -788,20 +815,22 @@ function aTweez(p,on,dt,n){const z=zones.tweez;
  if(fl>0)emit(p,last?p.fill:fl,n);
  if(last&&!multi){p.stuckT=.01;sPop();for(let i=0;i<4;i++)drop('p',p.x,p.y,n,rnd(1,2),.03);if(p.t==='giant'&&p.dmg<.02)doCrit(p)}}
 /* ---------- ขนคุด: ก้อนขนพันปลายตะขอ มีหางโยงกลับรูขุมขน ---------- */
-class HairB{constructor(p){this.p=p;this.K=6;this.M=130;this.R=5;this.tip=V(p.x,p.y,Hz(p.x,p.y));this.sc=1;this.tail=1;this.fT=0;this.hs=Array.from({length:this.K},()=>{const u=V(rnd(-1,1),rnd(-1,1),rnd(-.5,.5)).normalize(),w=V(rnd(-.5,.5),rnd(-.5,.5),1).normalize();u.addScaledVector(w,-u.dot(w)).normalize();return{u,w,v:w.clone().cross(u),a:rnd(6.28),k:rnd(.8,1.25),s:rnd(6.28)}});
-  const n=this.K*this.M*this.R,g=this.g=new T.BufferGeometry();this.pa=new Float32Array(n*3);this.na=new Float32Array(n*3);const c=new Float32Array(n*3);for(let i=0;i<n;i++){const q=.012+(Math.floor(i/this.R/this.M)%3)*.006;c[i*3]=q*1.5;c[i*3+1]=q;c[i*3+2]=q*.85}
+class HairB{constructor(p){this.p=p;const c0=this.c={K:6,tn:4.2,rad:.0072,R:1,...(p.d.hb||{})};this.K=c0.K;this.M=130;this.R=5;this.tip=V(p.x,p.y,Hz(p.x,p.y));this.sc=1;this.tail=1;this.fT=0;this.hs=Array.from({length:this.K},()=>{const u=V(rnd(-1,1),rnd(-1,1),rnd(-.5,.5)).normalize(),w=V(rnd(-.5,.5),rnd(-.5,.5),1).normalize();u.addScaledVector(w,-u.dot(w)).normalize();return{u,w,v:w.clone().cross(u),a:rnd(6.28),k:rnd(.8,1.25),s:rnd(6.28)}});
+  const n=this.K*this.M*this.R,g=this.g=new T.BufferGeometry();this.pa=new Float32Array(n*3);this.na=new Float32Array(n*3);const c=new Float32Array(n*3);for(let i=0;i<n;i++){const h0=Math.floor(i/this.R/this.M),u0=(Math.floor(i/this.R)%this.M)/this.M,q=.012+(h0%3)*.006;c[i*3]=q*1.5;c[i*3+1]=q;c[i*3+2]=q*.85;if(c0.tuft&&u0>.86){c[i*3]=.78;c[i*3+1]=.66;c[i*3+2]=.46}if(c0.pus&&Math.sin(u0*31+h0*2)>.45){c[i*3]=.86;c[i*3+1]=.76;c[i*3+2]=.50}}
   g.setAttribute('position',new T.BufferAttribute(this.pa,3));g.setAttribute('normal',new T.BufferAttribute(this.na,3));g.setAttribute('col',new T.BufferAttribute(c,3));g.setAttribute('uv',new T.BufferAttribute(new Float32Array(n*2),2));const I=[],R=this.R;for(let h=0;h<this.K;h++)for(let i=0;i<this.M-1;i++)for(let k=0;k<R;k++){const a=(h*this.M+i)*R+k,b=(h*this.M+i)*R+(k+1)%R;I.push(a,b,a+R,b,b+R,a+R)}g.setIndex(I);
   this.m=new T.Mesh(g,gooM);this.m.frustumCulled=false;scene.add(this.m)}
  kill(){scene.remove(this.m);this.g.dispose();this.dead=1;this.p.hb=null}
- step(dt){const p=this.p,e=p.ext,z0=Hz(p.x,p.y),n=nrm(p.x,p.y);let tx,ty,tz;
+ step(dt){const p=this.p,e=p.ext,c1=this.c,z0=Hz(p.x,p.y),n=nrm(p.x,p.y);let tx,ty,tz;
   if(e<1){const w=hold&&(tool==='hook'||tool==='tweez')&&p===foc?press:0,L=.05+e*.62;tx=p.x+n.x*L+Math.sin(time*6.5)*.055*w-.10*e;ty=p.y+n.y*L+Math.cos(time*6.5)*.045*w+.05*e;tz=z0+.03+L*n.z}
   else{this.fT+=dt;const k=ss(.45,1.0,this.fT);this.tail=1-ss(0,.12,this.fT);const x=p.x+.62,y=p.y-.42;tx=mix(p.x-.10,x,k);ty=mix(p.y+.05,y,k);tz=mix(z0+.65,Hz(x,y)+.07,k*k)}
   this.tip.lerp(V(tx,ty,tz),1-Math.pow(.0008,dt));if(this.wipe){this.sc*=Math.pow(.02,dt*2.2);if(this.sc<.05){this.kill();return}}
-  const o=V(p.x,p.y,z0-.05),Rb=(.030+.125*Math.sqrt(e))*this.sc,rad=.0072*Math.max(.4,this.sc),N=this.M,TL0=34,P=this.P||(this.P=new Float32Array(N*3));
-  this.hs.forEach((h,hi)=>{const turns=1.4+4.2*e*h.k;for(let i=0;i<N;i++){let x,y,z;const A=(q)=>{const a=h.a+q*turns*6.283,r=Rb*h.k*(.70+.30*Math.sin(a*.37+h.s)+.22*Math.sin(a*1.31+h.s*3)),c=Math.cos(a)*r,d=Math.sin(a)*r,f=Rb*(.62*Math.sin(a*.53+h.s*2)+.25*Math.sin(a*1.7+h.s));return[this.tip.x+h.u.x*c+h.v.x*d+h.w.x*f,this.tip.y+h.u.y*c+h.v.y*d+h.w.y*f,this.tip.z+h.u.z*c+h.v.z*d+h.w.z*f]};
+  const o=V(p.x,p.y,z0-.05),Rb=(.030+.125*Math.sqrt(e))*this.sc*c1.R,rad=c1.rad*Math.max(.4,this.sc),N=this.M,TL0=34,P=this.P||(this.P=new Float32Array(N*3));
+  if(c1.tuft){const bx=o.x-this.tip.x,by=o.y-this.tip.y,bz=o.z-this.tip.z,bl=Math.hypot(bx,by,bz)||1,dn=e<1?[bx/bl,by/bl,bz/bl]:[.75,-.55,-.10];if(!this.dn)this.dn=dn;this.dn=this.dn.map((q,i)=>mix(q,dn[i],e<1?1:.12))}
+  this.hs.forEach((h,hi)=>{if(c1.tuft){const Lh=.72*h.k*this.sc,fx=Math.cos(h.a)*.17*(.3+h.s/6.28),fy=Math.sin(h.a)*.17*(.3+h.s/6.28),lead=.24*h.k*this.sc;for(let i=0;i<N;i++){const q=i/(N-1),d=q*Lh-lead,sp=(1-q)*(1-q)*.95+.05;P[i*3]=this.tip.x+this.dn[0]*d+fx*sp*this.sc;P[i*3+1]=this.tip.y+this.dn[1]*d+fy*sp*this.sc;P[i*3+2]=this.tip.z+this.dn[2]*d+Math.sin(q*3)*.02*Math.sin(h.s)+(e>=1?.03+.05*Math.abs(Math.sin(h.a)):0)}}
+   const turns=c1.tuft?0:1.4+c1.tn*e*h.k;if(!c1.tuft)for(let i=0;i<N;i++){let x,y,z;const A=(q)=>{const a=h.a+q*turns*6.283,r=Rb*h.k*(.70+.30*Math.sin(a*.37+h.s)+.22*Math.sin(a*1.31+h.s*3)),c=Math.cos(a)*r,d=Math.sin(a)*r,f=Rb*(.62*Math.sin(a*.53+h.s*2)+.25*Math.sin(a*1.7+h.s));return[this.tip.x+h.u.x*c+h.v.x*d+h.w.x*f,this.tip.y+h.u.y*c+h.v.y*d+h.w.y*f,this.tip.z+h.u.z*c+h.v.z*d+h.w.z*f]};
     if(i<TL0){const q=i/TL0,b=A(0),t=ss(0,1,q),sg=Math.sin(q*3.1416)*this.tail,s0=mix(1-this.tail,1,q);x=mix(o.x,b[0],s0);y=mix(o.y,b[1],s0);z=mix(o.z,b[2],s0);x+=sg*(Math.sin(q*9+h.s)*.045+Math.cos(h.a)*.075)*(.4+e);y+=sg*(Math.cos(q*8+h.s)*.045+Math.sin(h.a)*.06)*(.4+e);if(this.tail<.02){x=b[0];y=b[1];z=b[2]}}
     else[x,y,z]=A((i-TL0)/(N-TL0));P[i*3]=x;P[i*3+1]=y;P[i*3+2]=z}
-   for(let i=0;i<N;i++){const a=Math.max(0,i-1)*3,b=Math.min(N-1,i+1)*3;let dx=P[b]-P[a],dy=P[b+1]-P[a+1],dz=P[b+2]-P[a+2],l=Math.hypot(dx,dy,dz)||1;dx/=l;dy/=l;dz/=l;let ux=-dy,uy=dx,uz=0;l=Math.hypot(ux,uy);if(l<.05){ux=1;uy=0;l=1}ux/=l;uy/=l;const vx=dy*uz-dz*uy,vy=dz*ux-dx*uz,vz=dx*uy-dy*ux,rr=rad*(i>N-10?(N-1-i)/10+.05:1);
+   for(let i=0;i<N;i++){const a=Math.max(0,i-1)*3,b=Math.min(N-1,i+1)*3;let dx=P[b]-P[a],dy=P[b+1]-P[a+1],dz=P[b+2]-P[a+2],l=Math.hypot(dx,dy,dz)||1;dx/=l;dy/=l;dz/=l;let ux=-dy,uy=dx,uz=0;l=Math.hypot(ux,uy);if(l<.05){ux=1;uy=0;l=1}ux/=l;uy/=l;const vx=dy*uz-dz*uy,vy=dz*ux-dx*uz,vz=dx*uy-dy*ux,rr=rad*(c1.tuft?(i<14?i/14*.9+.1:i>N*.86?1.75*Math.sqrt(Math.max(.02,1-Math.pow((i/N-.93)/.075,2))):1):i>N-10?(N-1-i)/10+.05:1);
     for(let k=0;k<this.R;k++){const an=k/this.R*6.283,C=Math.cos(an),S=Math.sin(an),m=((hi*N+i)*this.R+k)*3,nx=ux*C+vx*S,ny=uy*C+vy*S,nz=uz*C+vz*S;this.pa[m]=P[i*3]+nx*rr;this.pa[m+1]=P[i*3+1]+ny*rr;this.pa[m+2]=P[i*3+2]+nz*rr;this.na[m]=nx;this.na[m+1]=ny;this.na[m+2]=nz}}});
   this.g.attributes.position.needsUpdate=this.g.attributes.normal.needsUpdate=true}}
 function aHair(p,on,dt){if(!p.hb)p.hb=new HairB(p);const z=zones.tweez;if(!on){press=Math.max(0,press-dt*2.5);squish(0);return}
@@ -810,29 +839,30 @@ function aHair(p,on,dt){if(!p.hb)p.hb=new HairB(p);const z=zones.tweez;if(!on){p
  squish(press>z[0]*.5?.28:0,.5);
  if(p.ext>=1&&!p.exD){p.exD=1;p.hv=0;p.pit=.07;sPop();const n=nrm(p.x,p.y);for(let i=0;i<9;i++)drop(i%3?'p':'b',p.x,p.y,n,rnd(1,2.6),rnd(.010,.024));pour(false,p.x,p.y,.09,.06);if(p.dmg<.04){const f=p.fill;doCrit(p);p.burst=0;p.fill=f}else relief('หลุดแล้วว~',1);next(p,p.fill>0?'ขนหลุดออกมาทั้งก้อน บีบหนองที่ค้างออก':'ขนหลุดออกมาทั้งก้อน เช็ดให้สะอาด')}}
 /* ---------- เล็บ ---------- */
-const nU={uFo,cR:{value:0},cL:{value:0},mk:{value:new T.Vector2()},raw:{value:0}};
-const nailM=new T.ShaderMaterial({side:T.DoubleSide,uniforms:nU,vertexShader:VTX,fragmentShader:`precision highp float;varying vec3 vW,vN;varying vec2 vU;uniform float cR,cL;uniform vec2 mk;`+LIGHT+`
+const nU={uFo,cR:{value:0},cL:{value:0},mk:{value:new T.Vector2()},cx:{value:1.32},fg:{value:0},hm:{value:0}};
+const nailM=new T.ShaderMaterial({side:T.DoubleSide,uniforms:nU,vertexShader:VTX,fragmentShader:`precision highp float;varying vec3 vW,vN;varying vec2 vU;uniform float cR,cL,cx,fg,hm;uniform vec2 mk;`+LIGHT+`
 void main(){vec2 p=vU;float ax=abs(p.x),rg=fbm(vec2(p.x*16.,p.y*.7)),r2=fbm(vec2(p.x*16.+.25,p.y*.7)),fi=vn(vec2(p.x*70.,p.y*3.)),f2=vn(vec2(p.x*70.+.5,p.y*3.));
- vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 v=normalize(cameraPosition-vW);vec3 ng=normalize(n+vec3((rg-r2)*.42+(fi-f2)*.035,(vn(p*6.)-.5)*.05,0.));
+ vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 v=normalize(cameraPosition-vW);vec3 ng=normalize(n+fg*vec3(fbm(p*vec2(11.,1.6))-.5,(fbm(p*vec2(5.,6.)+5.)-.5)*.7,0.)*.75+vec3((rg-r2)*.42+(fi-f2)*.035,(vn(p*6.)-.5)*.05,0.));
  float ey=-2.72+.50*pow(ax/1.8,2.3),fe=1.-smoothstep(ey+.20,ey+.34,p.y+(vn(p*vec2(9.,3.))-.5)*.08),lu=1.-smoothstep(.86,.98,length(vec2(ax/1.02,(p.y-1.02)/.72)));
  vec3 al=mix(vec3(.66,.30,.25),vec3(.74,.41,.34),rg*.6+.2);al=mix(al,vec3(.72,.33,.27),smoothstep(-1.2,-2.4,p.y)*.5);al=mix(al,vec3(.80,.60,.53),lu*.8);al=mix(al,vec3(.78,.70,.55),fe*.9);
+ al=mix(al,mix(vec3(.40,.25,.08),vec3(.80,.66,.36),smoothstep(.25,.72,fbm(p*vec2(4.2,1.1)+3.)))*(.80+.30*fbm(p*vec2(16.,3.)))*(1.-.45*smoothstep(.62,.74,fbm(p*vec2(7.,1.6)+9.))),fg*(.62+.38*smoothstep(.3,-1.8,p.y+fbm(p*2.)*1.2)));{float hb=fbm(p*1.7+4.),hd=length((p-vec2(.25,-.55))/vec2(1.05,1.25));al=mix(al,mix(vec3(.055,.012,.030),vec3(.23,.03,.06),smoothstep(.35,.75,hb)),hm*(1.-smoothstep(.62,1.12,hd+hb*.45)));}
  float bad=smoothstep(1.28,1.70,ax);al=mix(al,vec3(.66,.50,.28)*(.75+.5*rg),bad*.62);al*=1.-smoothstep(1.45,1.8,ax)*.30;
- float pr=(p.y-ey)/(1.15-ey),c=p.x>0.?cR:cL,m=p.x>0.?mk.x:mk.y,ln=abs(ax-1.32+(vn(vec2(p.y*7.,1.))-.5)*.03);
+ float pr=(p.y-ey)/(1.15-ey),c=p.x>0.?cR:cL,m=p.x>0.?mk.x:mk.y,ln=abs(ax-cx+(vn(vec2(p.y*7.,1.))-.5)*.03);
  float ct=(1.-smoothstep(.010,.030,ln))*step(pr,c)*step(.001,c);al=mix(al,vec3(.16,.03,.02),ct*.9);
  al=mix(al,vec3(.10,.05,.32),m*(1.-smoothstep(.010,.020,ln))*step(.4,fract(p.y*7.))*step(c,pr)*.85);
  vec3 l=max((dot(ng,L1)+vec3(.30,.18,.12))/1.25,0.)*vec3(1.05,1.0,.93)+max(dot(ng,L2),0.)*vec3(.24,.28,.33)+vec3(.15,.14,.145);
- float ro=mix(.17,.34,bad);vec3 o=al*l+(ggx(ng,v,L1,ro,.05)*1.9+ggx(ng,v,L1,.42,.05)*1.2+ggx(ng,v,L2,ro,.05)*.8)*(1.-ct)+env(reflect(-v,ng),ro)*(.05+.95*pow(1.-max(dot(ng,v),0.),5.))*.75;
+ float ro=mix(mix(.17,.34,bad),.48,fg);vec3 o=al*l+(ggx(ng,v,L1,ro,.05)*1.9+ggx(ng,v,L1,.42,.05)*1.2+ggx(ng,v,L2,ro,.05)*.8)*(1.-ct)+env(reflect(-v,ng),ro)*(.05+.95*pow(1.-max(dot(ng,v),0.),5.))*.75;
  gl_FragColor=vec4(outc(o),coc(vW));}`});
 let nails=[];
 /* แผ่นเล็บช่วง x0..x1 มีความหนา: ผิวบน ผิวล่าง และขอบ */
-const plate=(x0,x1,nx,px,py)=>{const ny=46,Po=[],UVs=[],I=[],pz=nTop(px,py),row=nx+1,th=.075;
- for(const lo of[0,1])for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const x=mix(x0,x1,i/nx),y=mix(nEdge(x),nEnd(x),j/ny),e=lo?th:0;Po.push(x-px,y-py,nTop(x,y)-e-pz-(lo?0:.03*Math.pow(1-Math.min(1,j/2.5),2)));UVs.push(x,y)}
+const plate=(x0,x1,nx,px,py,th=.075,jag=0,sd=0)=>{const ny=46,Po=[],UVs=[],I=[],pz=nTop(px,py),row=nx+1;
+ for(const lo of[0,1])for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const u=i/nx,v=j/ny,cut=sd&&jag?(jag===1?.30*ss(.45,1,v):.055+.055*Math.sin(v*43)+.035*Math.sin(v*97+1)+.13*ss(.7,1,v)):0,xa=sd<0?x0+cut:x0,xb=sd>0?x1-cut:x1,x=mix(xa,xb,u),y=mix(nEdge(x),nEnd(x),v),e=lo?th:0;Po.push(x-px,y-py,nTop(x,y)-e-pz-(lo?0:.03*Math.pow(1-Math.min(1,j/2.5),2)));UVs.push(x,y)}
  const M=row*(ny+1),q=(a,b,c,d)=>I.push(a,b,c,b,d,c);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*row+i;q(a,a+1,a+row,a+row+1);q(M+a+1,M+a,M+a+row+1,M+a+row)}
  for(let i=0;i<nx;i++){q(M+i,M+i+1,i,i+1)}for(let j=0;j<ny;j++){const a=j*row,b=a+nx;q(M+a+row,M+a,a+row,a);q(M+b,M+b+row,b,b+row)}
  let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(Po,3));g.setAttribute('uv',new T.Float32BufferAttribute(UVs,2));g.setIndex(I);g.computeVertexNormals();const m=new T.Mesh(g,nailM);m.position.set(px,py,pz);m.home=m.position.clone();scene.add(m);nails.push(m);return m};
-function mkNail(on){for(const m of nails){scene.remove(m);m.geometry.dispose()}nails=[];nU.cR.value=nU.cL.value=0;if(!on)return;plate(-CX,CX,44,0,-1);
- for(const sd of[1,-1]){const m=plate(sd>0?CX:-NW,sd>0?NW:-CX,16,sd*1.54,NY[0]+.42),p=pims.find(q=>q.sd===sd);if(p)p.strip=m}}
-const nailPose=dt=>{if(!nails.length)return;for(const p of pims){if(!p.sd)continue;nU[p.sd>0?'cR':'cL'].value=p.clip;nU.mk.value[p.sd>0?'x':'y']=p===foc&&!p.done&&tool==='clip'&&p.clip<1?1:0;const m=p.strip;if(!m)continue;
+function mkNail(on){for(const m of nails){scene.remove(m);m.geometry.dispose()}nails=[];nU.cR.value=nU.cL.value=0;if(!on)return;const vs=pims.filter(p=>p.sd),any=k=>vs.some(p=>p.d[k])?1:0;CX=rnd(1.20,1.40);nU.cx.value=CX;nU.fg.value=any('fg');nU.hm.value=any('hm');const th=any('fg')?.17:.075;plate(-CX,CX,44,0,-1,th);
+ for(const sd of[1,-1]){const p=pims.find(q=>q.sd===sd),m=plate(sd>0?CX:-NW,sd>0?NW:-CX,16,sd*1.54,NY[0]+.42,th,p?p.d.jag||0:0,sd);if(p)p.strip=m}}
+const nailPose=dt=>{if(!nails.length)return;for(const p of pims){if(!p.sd)continue;nU[p.sd>0?'cR':'cL'].value=p.clip;if(p.d.hm&&p.hmD)nU.hm.value=mix(nU.hm.value,.16,.04);nU.mk.value[p.sd>0?'x':'y']=p===foc&&!p.done&&tool==='clip'&&p.clip<1?1:0;const m=p.strip;if(!m)continue;
   const e=p.ext,a=ss(0,.30,e),w=e>0&&e<1?Math.sin(time*31)*.012*press:0;m.position.set(m.home.x-p.sd*.22*a+w,m.home.y-e*2.3,m.home.z+.16*a+e*.55);m.rotation.set(-e*.42,-p.sd*a*.55,p.sd*e*.18);
   if(e>=1){p.fT=(p.fT||0)+dt;const k=Math.max(0,p.fT-.35);m.position.x+=p.sd*k*2.6;m.position.z+=k*1.6-k*k*5;m.position.y-=k*1.8;m.rotation.x+=k*5;m.rotation.y+=k*4;m.scale.setScalar(clamp(1.0-k*.85,0,1));if(k>1.25){scene.remove(m);p.strip=null}}}};
 function aClip(p,on,dt){const z=zones.clip;press=on?Math.min(1,press+dt*df().rise*(press<z[0]?1.05:.50)):press;if(save.diff===0)press=Math.min(press,mix(z[0],z[1],.7));squish(0);
@@ -840,7 +870,7 @@ function aClip(p,on,dt){const z=zones.clip;press=on?Math.min(1,press+dt*df().ris
  if(p.cl){p.cl=0;const g=press>=z[0];if(g){sSnip();buzz(18);shake=Math.max(shake,.22);
    if(!p.sd){hurt(p,.10,'ตรงนี้ไม่มีเล็บ หนีบโดนหนัง!');pour(false,p.x,p.y,.07,.08)}
    else if(p.clip>=1)say('ตัดขาดแล้ว ใช้แหนบดึงออก');
-   else{const o=p.clip;p.clip=Math.min(1,p.clip+1/df().sn+.001);if(!p.numb)hurt(p,.07,'ยังไม่ได้ฉีดยาชา!');const y=mix(NY[0],NY[1],p.clip),x=p.sd*CX;for(let i=0;i<4;i++)drop('n',x,y-.1,V(0,0,1),rnd(1.4,3),rnd(.016,.034));if(p.clip>=1){next(p,'ตัดขาดแล้ว ใช้แหนบดึงซี่เล็บออก');if(press<=z[1])relief()}else if(p.numb||!o)say(`ฉับ! ตัดแล้ว ${Math.round(p.clip*df().sn)} จาก ${df().sn}`)}}
+   else{const o=p.clip;p.clip=Math.min(1,p.clip+1/(df().sn+(p.d.sx||0))+.001);if(!p.numb)hurt(p,.07,'ยังไม่ได้ฉีดยาชา!');const y=mix(NY[0],NY[1],p.clip),x=p.sd*CX;for(let i=0;i<4;i++)drop('n',x,y-.1,V(0,0,1),rnd(1.4,3),rnd(.016,.034));if(p.clip>=1){next(p,'ตัดขาดแล้ว ใช้แหนบดึงซี่เล็บออก');if(press<=z[1])relief()}else if(p.numb||!o)say(`ฉับ! ตัดแล้ว ${Math.round(p.clip*(df().sn+(p.d.sx||0)))} จาก ${df().sn+(p.d.sx||0)}`)}}
   else if(press>.12)say('แรงไม่พอ กดให้ถึงแถบเหลือง');p.dec=1}
  press=Math.max(0,press-dt*2.8)}
 /* ดึงซี่เล็บที่ฝังเนื้อออก */
@@ -848,7 +878,7 @@ function aPull(p,on,dt){const z=zones.tweez;if(!on){press=Math.max(0,press-dt*2.
  const v=pullY/VH/dt;pullY=0;press=mix(press,clamp(Math.max(v,0)*1.25),1-Math.pow(.002,dt));if(save.diff===0)press=Math.min(press,z[1]-.02);
  if(p.clip<1){squish(0);if(press>z[0])hurt(p,dt*.45,'เล็บยังไม่ขาด ใช้ที่ตัดเล็บก่อน');return}
  if(press>z[1])hurt(p,dt*(p.numb?.8:1.2),'ดึงแรงไป ช้าลงหน่อย');else if(press>z[0]*.5){const o=p.ext;p.ext=Math.min(1,p.ext+Math.min(press,.7)*dt*.95);if(!p.numb&&rnd()<.12)hurt(p,.012,'ดึงสด ๆ เจ็บมาก!');
-  const x=p.x+p.ox;if(rnd()<.30)pour(false,x,p.y+rnd(-.9,.7),.06,.035);if(o>.25&&rnd()<.35)pour(true,x,p.y+rnd(-.5,.4),.08,.03);if(rnd()<.1)noise(.09,rnd(700,1100),rnd(300,500),.35,6,0,{wet:.2});goodT+=dt*.7;if(p.numb&&goodT>.75)relief('ออกมาแล้ว~')}
+  const x=p.x+p.ox;if(rnd()<(p.d.gr?.75:.30))pour(false,x,p.y+rnd(-.9,.7),p.d.gr?.09:.06,p.d.gr?.05:.035);if(o>.25&&rnd()<.35)pour(true,x,p.y+rnd(-.5,.4),.08,.03);if(rnd()<.1)noise(.09,rnd(700,1100),rnd(300,500),.35,6,0,{wet:.2});goodT+=dt*.7;if(p.numb&&goodT>.75)relief('ออกมาแล้ว~')}
  squish(press>z[0]*.5?.55:0,.15);
  if(p.ext>=1&&!p.exD){p.exD=1;p.open=1;sPop();sSplat(false,0);const n=V(-p.sd*.3,0,1).normalize(),x=p.x+p.ox;for(let i=0;i<20;i++)drop(i%3?'p':'b',x,p.y+rnd(-.5,.5),n,rnd(1.3,3.8),rnd(.012,.04));pour(false,x,p.y,.16,.10);pour(true,x,p.y-.1,.2,.09);if(p.dmg<.05){const f=p.fill;doCrit(p);p.burst=0;p.fill=f}else relief('หลุดแล้วว~',1);next(p,p.fill>0?'ซี่เล็บหลุดแล้ว บีบหนองที่ค้างออก':'ซี่เล็บหลุดแล้ว ล้างแผลได้เลย')}}
 function aWrap(p,on,dt){squish(0);if(!on){if(!p.gz){p.wr=0;press=0}return}if(!fillDone(p)){press=0;if(!p.hit){p.hit=1;say(`ยังปิดแผลไม่ได้ ลอง${TL[need(p)]}ก่อน`)}return}
@@ -901,6 +931,7 @@ const mkSplat=kind=>{const Z=300,c=document.createElement('canvas');c.width=c.he
   const th=ss(.02,1.25,v),n1=fb(i*.03+3,j*.03+8),n2=fb(i*.09,j*.09+20);
   let C=[mix(224,245,th),mix(200,236,th),mix(156,206,th)];const yl=ss(.52,.80,n1)*.26;C=[mix(C[0],232,yl),mix(C[1],202,yl),mix(C[2],118,yl)];
   let al=mix(.50,.97,ss(0,.6,v));
+  if(kind==='r'){const dp=ss(.1,1,v);C=[mix(168,104,dp),mix(26,8,dp),mix(20,8,dp)];al=mix(.74,.97,dp)*(al>0?Math.min(1,al*1.15):0)}
   if(kind==='b'){const wa=fb(i*.018+4,j*.018)*2.2,st=fb(i*.016+wa,j*.026+wa*.7+11),bl=ss(.47,.68,st*.88+n2*.12)*.88,dp=ss(.1,1,v);C=[mix(C[0],mix(176,128,dp),bl),mix(C[1],mix(38,14,dp),bl),mix(C[2],mix(28,12,dp),bl)];al=mix(al,mix(.72,.96,dp),bl)}
   if(kind==='d'){const g=ss(.70,.77,fb(i*.16+2,j*.16));C=C.map((c,z)=>mix(c,[58,38,26][z],g*.9))}
   const sd=ss(.25,.85,df),li=[mix(.84,1.03,sd),mix(.79,1.02,sd),mix(.68,1.0,sd)];for(let z=0;z<3;z++)D[m+z]=Math.min(255,C[z]*li[z]+255*(sp*.9+s2));D[m+3]=255*Math.min(1,v*16)*Math.max(al,sp)}
@@ -910,7 +941,7 @@ const lens=(kind,big)=>{const L=SPL[kind]||(SPL[kind]=[]);if(L.length<4)L.push(m
  c.style.cssText=`left:${x*100}%;top:${y*100}%;width:${w}px;height:${w}px;--r:${rnd(-14,14)}deg;--d:${rnd(60,190)}px;--t:${rnd(3.4,5)}s`;c.onanimationend=()=>c.remove();$('lens').append(c);while($('lens').children.length>14)$('lens').firstChild.remove();setTimeout(()=>c.remove(),5400)};
 /* หยดพุ่งเข้ากล้องก่อนแปะจอ */
 const fly=[];
-const throwAt=(p,kind,n)=>{for(let i=0;i<n;i++){const m=new T.Mesh(kind==='b'&&i%3===1?gB:kind==='m'?gM:gP,gooM);m.scale.setScalar(.04);const a=V(p.x,p.y,Hz(p.x,p.y)+.08);m.position.copy(a);scene.add(m);fly.push({m,a,t:-i*.025,o:V(rnd(-.32,.32),rnd(-.3,.4),0).applyQuaternion(cam.quaternion),kind,big:i===0})}};
+const throwAt=(p,kind,n)=>{for(let i=0;i<n;i++){const m=new T.Mesh(kind==='r'||kind==='b'&&i%3===1?gB:kind==='m'?gM:gP,gooM);m.scale.setScalar(.04);const a=V(p.x,p.y,Hz(p.x,p.y)+.08);m.position.copy(a);scene.add(m);fly.push({m,a,t:-i*.025,o:V(rnd(-.32,.32),rnd(-.3,.4),0).applyQuaternion(cam.quaternion),kind,big:i===0})}};
 const stepFly=dt=>{for(let i=fly.length-1;i>=0;i--){const f=fly[i];f.t+=dt/.20;if(f.t<0)continue;const e=cam.position.clone().add(f.o),t=Math.min(f.t,1);f.m.position.lerpVectors(f.a,e,t*t*.86);f.m.scale.setScalar(mix(.03,f.big?.06:.032,t));
  if(f.t>=1){scene.remove(f.m);fly.splice(i,1);lens(f.kind,f.big);sSplat(f.big,clamp(f.o.x*2.4,-.9,.9));if(f.big){shake=1;buzz(40)}}}};
 const doCrit=p=>{crits++;pain=Math.max(0,pain-.15);relief(['อ๊าาา~ สะใจ!','โล่งงง~!','สุดยอดด~!'][crits%3],1);const kd=big(p)?'b':p.t==='black'||p.t==='giant'?'d':p.t==='milia'?'m':'p';
